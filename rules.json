@@ -1,0 +1,1001 @@
+{
+  "name": "Kling Anime Rules",
+  "version": "2027-01-01",
+  "updatedAt": "2027-01-01T00:52:59+09:00",
+  "round": 35,
+  "section": "§16~§30",
+  "totalRules": 121,
+  "totalPhrases": 89,
+  "totalCheckpoints": 14,
+  "checkpoints": [
+    {
+      "id": "mute",
+      "t": "드래프트는 소리를 끄고 먼저 본다",
+      "d": "소리에 속지 않고 컷만 보고 캐릭터 추적·카메라 정지를 확인"
+    },
+    {
+      "id": "track",
+      "t": "와이드→클로즈업 전환에서 캐릭터를 놓치지 않고 따라간다"
+    },
+    {
+      "id": "stop",
+      "t": "카메라가 실제로 멈추는가 (No cut, no zoom)"
+    },
+    {
+      "id": "interp",
+      "t": "보간을 걸었다면 컷 경계에 잔상 모핑이 없다",
+      "d": "2프레임 보간기 → Restore Cuts · 확산 보간기 → Split Shots 후 Join Shots"
+    },
+    {
+      "id": "impact",
+      "t": "임팩트 프레임이 0.13초 이하이고, 컬러 복귀와 화면 흔들림이 겹치지 않는다"
+    },
+    {
+      "id": "sheet",
+      "t": "2fps 타임스탬프 컨택트 시트로 깨진 초 구간을 먼저 찾았다"
+    },
+    {
+      "id": "delay",
+      "t": "타격 전에 미리 깨지지 않았다 — 온전한 면을 2프레임 누른 뒤에만 파괴"
+    },
+    {
+      "id": "budget",
+      "t": "히트스톱·흑백 임팩트가 45초에 3번을 넘지 않는다"
+    },
+    {
+      "id": "hover",
+      "t": "소품·천이 붕 뜨지 않는다 (never hovers, never floats)"
+    },
+    {
+      "id": "chart",
+      "t": "캐릭터 시트는 중립 포즈·빈 손, 입은 6포즈 차트로 맞췄다"
+    },
+    {
+      "id": "iso",
+      "t": "컷별 등장인물·이펙트가 ONLY in Shot N으로 격리됐다"
+    },
+    {
+      "id": "line",
+      "t": "대사가 반응 비트 뒤 마지막 박자에 있고, 입·턱만 움직인다"
+    },
+    {
+      "id": "repaint",
+      "t": "녹은 프레임만 3-Frame Repaint로 복구하고, 선명한 스미어는 그대로 뒀다"
+    },
+    {
+      "id": "flick",
+      "t": "플리커가 있으면 lighting unchanged를 넣어 다시 뽑았다"
+    }
+  ],
+  "categories": [
+    {
+      "id": "contact",
+      "title": "타격·접촉 물리",
+      "sub": "맞기 전에 깨지거나, 각도가 바뀐 뒤 같은 공격을 반복하는 오류를 막는 문장",
+      "summary": [
+        "맞기 전에 먼저 깨지지 않게 — 온전한 면을 2프레임 누른 뒤에만 움푹 들어가고 부서진다.",
+        "발·허리 → 무기·주먹 → 접촉 → 반동 → 발 착지 순서로 무게를 전달하고, 큰 파편이 먼저·먼지는 반 박자 뒤에.",
+        "상처·파편·꺼진 불빛은 초기화 없이 숫자로 누적을 명시하고, 공격 방향은 V1~V5로 고정한다.",
+        "80/20 절제 — 몸이 복잡하면 카메라는 단순하게. 히트스톱·흑백 임팩트는 45초에 3곳만."
+      ],
+      "featured": [
+        "anim:contact:0",
+        "anim:contact:3"
+      ],
+      "ruleCount": 24,
+      "phraseCount": 20,
+      "rules": [
+        {
+          "key": "anim:contact:0",
+          "t": "2프레임 지연 파괴",
+          "d": "맞기 전에 먼저 깨지는 AI 오류 차단 — 주먹이 온전한 금속을 2프레임 누른 뒤에만 움푹 들어간다.",
+          "p": "Show the closed knuckles physically pressing into intact metal for two frames. Only THEN does the lens cave in.",
+          "s": "@bangnikas"
+        },
+        {
+          "key": "anim:contact:1",
+          "t": "무게 전달 체인",
+          "d": "발과 허리가 먼저 → 무기·주먹이 나중 → 맞으면 몸이 접힘 → 버팀 → 발이 마지막에 떨어짐.",
+          "p": "Feet and hips lead first, then the weapon or fist follows; when struck, the body folds, braces, and only then do the feet land last.",
+          "s": "@riemann_sloth_1027 · 요약 영문"
+        },
+        {
+          "key": "anim:contact:2",
+          "t": "8단계 인과 체인 + 파편 시간차",
+          "d": "예비 → 발력 → 접촉 → 변형 → 이동 → 환경 반응 → 여세 → 중심 회복. 큰 조각이 먼저, 가는 먼지는 반 박자 뒤.",
+          "p": "Large chunks fall first; fine dust settles half a beat later.",
+          "s": "haowenji.com"
+        },
+        {
+          "key": "anim:contact:3",
+          "t": "타격 직후 최종 포즈 홀드",
+          "d": "임팩트 프레임 뒤 바로 넘어가지 말고, 때린 자세를 유지한 채 상대·배경만 흔들리게.",
+          "p": "He holds his final punching pose as the target shakes.",
+          "s": "@ImaStudio_ai"
+        },
+        {
+          "key": "anim:contact:4",
+          "t": "상처·파편 누적 + 공격 벡터",
+          "d": "컷을 넘어도 상처·크레이터·파편은 초기화 없이 누적만. 공격 방향은 V1~V5로 번호를 고정.",
+          "p": "A cheek cut appears in SHOT 5 and persists through SHOTS 6–7; rubble and craters only accumulate, never reset. Attack vectors: V1 east→west (screen right→left), V2 west→east.",
+          "s": "geminiprompts.world · Seedance 사례(클링 멀티샷 검증 필요)"
+        },
+        {
+          "key": "anim:contact:5",
+          "t": "복잡도 예산 2축",
+          "d": "몸 동작이 복잡하면 카메라는 단순하게, 카메라가 크게 움직이면 몸은 단순하게. 어두운 옷+어두운 배경은 윤곽부터 녹으니 명도 대비를 확보.",
+          "s": "@riemann_sloth_1027"
+        },
+        {
+          "key": "anim:contact:6",
+          "t": "중복 타격·리셋 차단",
+          "d": "카메라 각도가 바뀐 뒤 방금 한 공격을 반복하는 습관을 Avoid에 이름으로 막는다.",
+          "p": "zero stance resets; three to four contacts per second. Avoid: repeating an attack after an angle change.",
+          "s": "@dyyhoangaiker"
+        },
+        {
+          "key": "anim:contact:7",
+          "t": "히트스톱·흑백은 45초에 3번만",
+          "d": "초반·중반·클라이맥스 3곳만 정지+흑백 임팩트. 나머지 타격은 멈추지 않고 흘려보내기. 마지막 타격 직전은 완전 무음.",
+          "s": "@cosmicwizard"
+        },
+        {
+          "key": "anim:contact:8",
+          "t": "80/20 절제 원칙",
+          "d": "달리기·휘두르기까지 다 지시하면 오히려 어색해진다. 80%는 모델에 맡기고 얼굴 찌그러짐·탄성 반동·거리 변화·타격 정지 프레임 같은 20%만 정밀 지정. (섬세한 실내 미세표정·울음은 아직 취약)",
+          "s": "@nanyuan0412"
+        },
+        {
+          "key": "anim:contact:9",
+          "t": "턴제(번갈아 치기) 차단",
+          "d": "한 명이 치고 다른 한 명이 기다리는 번갈아 치기 리듬을 막는다 — 공격과 반격이 끊김 없이 겹치게.",
+          "p": "Broken rhythm — nobody politely waiting for the other to finish.",
+          "s": "@slowjow"
+        },
+        {
+          "key": "anim:contact:10",
+          "t": "물리 인과 일치 + 환경 반동",
+          "d": "\"무릎 꿇고 뒤로 넘어짐\" 같은 무게중심 모순 금지 → \"발이 앞으로 미끄러지며 등이 바닥에 꽂힌다\". 주변 반동(차가 서스펜션 위로 흔들리고, 충돌 지점마다 금속이 찌그러지고, 부츠가 미끄러졌다가 접지)과 환경 반응 범위(바깥은 폭우여도 실내 바닥은 대체로 마르고, 먼지는 무언가 부딪힐 때만)를 함께 명시.",
+          "p": "The car rocks on its suspension, metal dents at the point of impact, boots skid before finding grip. Heavy rain outside, a mostly dry floor inside, dust only when something hits.",
+          "s": "@xmrabba · filatov.design"
+        },
+        {
+          "key": "anim:contact:11",
+          "t": "높이-시간 일치 (낙하 부유 방지)",
+          "d": "30~50m 낙하에 6초를 주면 부유·텔레포트처럼 보인다 — 낙하·비행 구간은 5초 이하로 압축해 실제 낙하 속도와 맞춘다.",
+          "s": "@xmrabba"
+        },
+        {
+          "key": "anim:contact:12",
+          "t": "1샷 1사건 & wind-up→hit→give→stop + 제동 클로즈업",
+          "d": "점프·타격·착지를 한 샷에 넣으면 하나가 증발 → 각각 분리. give(밀리는 방향·거리)로 조기 반응 차단. 정지 시 발뒤꿈치 긁힘·파편 2줄 분사·손바닥 제동 극근접.",
+          "p": "shoe heels gouge the rooftop as he slides; sparks, gravel and spray shoot out behind in two streaks; hand slaps down to brake",
+          "s": "@shion_movie_creator"
+        },
+        {
+          "key": "anim:contact:13",
+          "t": "대충격 치환 + 프리즈 내부 접촉 & 프리즈 중 카메라 정지",
+          "d": "칼날↔발톱 미세 접촉 대신 충격파·크레이터·벽 파쇄로 쓰고, 실제 접촉 순간은 3프레임 프리즈/임팩트 프레임 안에만 배치. 히트스톱 정지 중엔 카메라도 완전히 정지.",
+          "p": "jolts on every impact and holds perfectly still during the freeze frames; contact only inside a freeze or impact frame",
+          "s": "@crowey"
+        },
+        {
+          "key": "anim:contact:14",
+          "t": "Cushion(착지 감속) & Moving Hold",
+          "d": "착지·정지 말미의 부드러운 감속(cushion)으로 무게/제어력을 살리고, 정지 포즈에도 머리카락·옷자락 미세 흔들림(moving hold)을 유지해 정지화 박제를 막음.",
+          "p": "soft cushion slowdown at the end of landing for weight; moving hold with subtle fluttering clothes and drifting hair",
+          "s": "genwave.tv (HOLT)"
+        },
+        {
+          "key": "anim:contact:15",
+          "t": "투명·초고속 객체 굴절 입증 & 충돌 후 바운스·스키드",
+          "d": "투명·초고속 존재는 굴절 테두리 + 나뭇잎 등 제3의 소품 반동으로 존재감 입증. 큰 충돌 후 양방향 공중 사출(발 밑 빈 공간) → 등 착지 바운스 → 스키드 먼지 2줄 → 숨 몰아쉬는 오버헤드 정착. (@sia)",
+          "p": "thin contour of bent light, hairline colorless refractive ripple, NO ghost fill; leaf bounces hard off invisible shoulder and shoots sideways",
+          "s": "@sia"
+        },
+        {
+          "key": "anim:contact:16",
+          "t": "환경 매개체(비·증기) 물리 반응 & 소매 얼굴 가림 차단",
+          "d": "힘과 열기를 빛 대신 빗줄기 반응으로 물리화하고, 넓은 소매·천 휘날림이 얼굴을 덮지 않게 차단. (@junoaven)",
+          "p": "raindrops flash-boil into hissing white steam on contact; radial shockwave domes punch hollow dry pockets through the falling rain curtain; never blocking her face",
+          "s": "@junoaven"
+        },
+        {
+          "key": "anim:contact:17",
+          "t": "근접 타격 시 원치 않는 장풍·레이저 차단",
+          "d": "순수 물리 펀치에 AI가 멋대로 레이저·에너지 투사체를 섞는 버릇을 차단. (animevideomaker.app)",
+          "p": "one punch only, no visible projectile",
+          "s": "animevideomaker.app"
+        },
+        {
+          "key": "anim:contact:18",
+          "t": "제약 규칙 서스펜스 & drops limp + 2초 6~8연타",
+          "d": "전투에 물리적 제약 규칙(예: 소리 나면 둘 다 정지, 떨어지는 물컵 받기)을 걸면 단조로운 난타 대신 긴장·완급이 살아난다. 피격 직후 한 박자 완전 힘 풀림 후 복귀하고, 고속 연타는 2초당 6~8회 판독 가능하게 지정한다.",
+          "p": "drops limp for one beat, then snaps back moving; chains of six to eight strikes inside two seconds, every one readable.",
+          "s": "@tudormorari"
+        },
+        {
+          "key": "anim:contact:19",
+          "t": "컷 기준 시계열 조명 전환 & 질량 오버슈트",
+          "d": "시간 경과·각성 타이밍을 컷 번호와 조명 변화에 동기화하고 급야간 점프를 차단. 급커브 시 무거운 쪽이 오버슈트해 바닥을 긁는 등 질량 차이를 궤적으로 입증하고, 피로는 착지 비틀거림으로 표현하며 끝에 놓친 일상 소품을 회수한다.",
+          "p": "Orange sunset until shot 12; cool blue twilight afterward, first stars at the end. No midnight jump. The heavier monster overshoots, claws carving the paving before it turns.",
+          "s": "@valxbst"
+        },
+        {
+          "key": "anim:contact:20",
+          "t": "누적 상태 단계별 숫자 카운팅 & Last frame: 명시",
+          "d": "리셋 방지를 문장이 아니라 단계별 숫자로 명시한다(꺼진 가로등 1→3, 쓰러진 적 1→2). 480p 드래프트 검수 때 숫자 일치를 필수 확인하고, 액션 도중 잘리지 않게 끝 줄에 Last frame: 정지 상태를 명시한다.",
+          "p": "Every lantern the beast swallows goes dark and stays dark until 25s (dark lanterns: 1, then 3).",
+          "s": "dramacanva.com"
+        },
+        {
+          "key": "anim:contact:21",
+          "t": "0.5초 단위 연속 안무 & 전투 중 진행형 변신",
+          "d": "0.0–0.5s / 0.5–1.0s 단위 모션 비트로 공방을 쪼개 적되, 타임스탬프는 강제 컷 전환이 아니라 연결된 움직임 가이드라인임을 명시한다. 변신·각성은 뱅크씬 없이 공격·방어·이동을 이어가며 점진 확산(손 주변 에너지 → 이동 가속 → 신체 변화).",
+          "p": "These timestamps are choreography guidelines, not mandatory camera cuts. Natural motion and continuity should always take priority over exact timing.",
+          "s": "@cursed_physique"
+        },
+        {
+          "key": "anim:contact:22",
+          "t": "무게감 5요소: 가속·하드스톱·회전 저항·10~15% 안착",
+          "d": "균일 이징이 부유감 주범. 예비 3~5f(6f 초과=망설임)·출발 느리고 끝 가속·1~2f 하드스톱(최소 바운스)·회전 저항(무거운 건 수평 유지)·정지 후 10~15% 미세 안착.",
+          "p": "slow to start, accelerates without easing, stops hard in one frame, minimal bounce, shoulders settle after the stop",
+          "s": "genvidatlas.com"
+        },
+        {
+          "key": "anim:contact:23",
+          "t": "2차 물리 지연 오프셋 0.5s & 1클립=1카메라 축 격리",
+          "d": "몸이 정지한 직후 머리카락·코트가 관성으로 0.5초 더 휩쓸린 뒤 정착하도록 시간 오프셋을 숫자로 지정한다. 원근 찢어짐·팔다리 복제를 막기 위해 1클립=1카메라 축(달리인·패닝·트래킹 중 1개, 오빗+급줌 동시 금지)만 허용.",
+          "p": "continuing their momentum for 0.5 seconds after the body locks in place before gently settling",
+          "s": "yiha.ai"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "title": "일상·소품·변신",
+      "sub": "소품이 떠다니거나 천이 뻣뻣하게 솟는 오류, 변신이 밋밋해지는 문제",
+      "summary": [
+        "첫 프레임은 동작 직전의 고요한 상태로 시작한다.",
+        "소품은 손이 바닥에 내려놓기 전까지 절대 떠다니지 않게, 수량도 문장으로 못 박는다.",
+        "무거운 천은 무게대로 처지고 부착점을 고정한다 — 얇은 깃발처럼 끝없이 펄럭이지 않게.",
+        "변신·각성은 6단계 비대칭 타이밍(팔 축소 → 빛 이동 → 손 팽창 → 발톱 → 오버슈트 → 안착)으로."
+      ],
+      "featured": [
+        "anim:daily:0",
+        "anim:daily:2"
+      ],
+      "ruleCount": 8,
+      "phraseCount": 7,
+      "rules": [
+        {
+          "key": "anim:daily:0",
+          "t": "첫 프레임은 동작 직전 고요하게",
+          "d": "전투의 인 미디어 레스와 반대. 일상 씬은 이미 따르거나 치고 있는 그림을 첫 프레임에 넣으면 실패.",
+          "p": "The first frame is the calm state before the action.",
+          "s": "@genkira_studios"
+        },
+        {
+          "key": "anim:daily:1",
+          "t": "소품 부유 차단",
+          "d": "손이 물건을 쥔 채 바닥에 완전히 내려놓을 때까지 놓지 않게 적는다. \"떠다닌다/뜬다\"는 문장을 넣지 않는다.",
+          "p": "She keeps the handle firmly in her fist until the flat base stands on the table. Only then the fingers open. The pot never hovers, never floats, never moves without her hand.",
+          "s": "@genkira_studios"
+        },
+        {
+          "key": "anim:daily:2",
+          "t": "무거운 천은 무게대로",
+          "d": "술·자락이 뻣뻣하게 솟지 않게 천의 물리를 별도 문장으로 분리.",
+          "p": "Heavy wool: the fringe hangs with its own weight; she sits on its back tip.",
+          "s": "@genkira_studios"
+        },
+        {
+          "key": "anim:daily:3",
+          "t": "동작 소요 시간·침묵 명시",
+          "d": "\"2초 넘게 고르게\"처럼 시간을 숫자로. 대사가 없으면 입이 닫혀 있음을 적는다.",
+          "p": "The pour takes more than two full seconds, evenly. Nobody speaks; her mouth stays closed.",
+          "s": "@genkira_studios"
+        },
+        {
+          "key": "anim:daily:4",
+          "t": "변신·각성 6단계 비대칭 타이밍",
+          "d": "팔 수축 → 전완 이동 → 손목서 걸려 압력 축적 → 손 팽창 → 발톱·무기화 → 오버슈트 후 안착. 좌우 팔 속도를 다르게.",
+          "p": "The arm shrinks first, the glow travels down the forearm, catches at the wrist and builds pressure, the hand swells, claws form, overshoots, then settles. Left and right arms move at different speeds.",
+          "s": "@dancingraven_v2 · 요약 영문"
+        },
+        {
+          "key": "anim:daily:5",
+          "t": "변신 전/후 동일 포즈 2장",
+          "d": "시작·끝 프레임을 같은 포즈로 두고 지평선·광원 방향을 고정, 1비트당 변화 1개.",
+          "s": "dev.to/smakosh"
+        },
+        {
+          "key": "anim:daily:6",
+          "t": "소품 수량 앵커",
+          "d": "추적 샷에서 같은 소품이 복제되지 않도록 개수와 색을 한 문장으로 고정한다.",
+          "p": "One red paper ticket throughout.",
+          "s": "animevideomaker.app"
+        },
+        {
+          "key": "anim:daily:7",
+          "t": "2차 물리 6단계 공식 & 부착점 고정",
+          "d": "머리카락·코트·천 같은 2차 물리는 원인(driver) → 재질 특성(material) → 즉각 반응 → 지연(delay) → 여세(follow-through) → 정지(rest) 순으로 적는다. 소매·어깨 같은 부착점을 고정하고, 얇은 깃발 펄럭임·끝없는 펄럭임·뻣뻣한 판 움직임 같은 가짜 물리는 금지 문장으로 막는다.",
+          "p": "Sleeves stay attached at the shoulders and cuffs; coat length unchanged; no thin flag-like flutter, no endless flutter, no rigid sheet motion",
+          "s": "pippit.ai"
+        }
+      ]
+    },
+    {
+      "id": "sakuga",
+      "title": "사쿠가 카메라·타이밍",
+      "sub": "임팩트 대비·프레임 홀드·간격·무게 베기·구도",
+      "summary": [
+        "임팩트 순간만 카메라를 완전히 정지하고, 폭발 직전 0.3초는 반전 무음 정지로 끊는다.",
+        "기본은 on twos, 가장 빠른 타격만 on ones, 정지 호흡은 on threes. 간격은 출발·도착에 촘촘하고 중간은 성기게.",
+        "시선이 먼저 → 동작이 나중. 정적 장면에선 휩팬·크래시 줌·오빗 같은 카메라 폭주를 금지한다.",
+        "컷 리듬은 전투 0.8~1.5초·감정 3~5초, 같은 샷 사이즈 연속 금지, 한 번에 한 정보만."
+      ],
+      "featured": [
+        "anim:sakuga:0",
+        "anim:sakuga:11"
+      ],
+      "ruleCount": 40,
+      "phraseCount": 34,
+      "rules": [
+        {
+          "key": "anim:sakuga:0",
+          "t": "임팩트 순간만 카메라 완전 정지",
+          "d": "전 구간 핸드헬드로 흔들리다가 임팩트 프레임 2~3장 동안만 카메라를 잠가 타격 대비를 극대화.",
+          "p": "Impact frames are the one moment it holds perfectly still.",
+          "s": "@aiwithnaval"
+        },
+        {
+          "key": "anim:sakuga:1",
+          "t": "폭발 직전 0.3초 반전 무음 정지",
+          "d": "다음 프레임 폭발의 타격감을 증폭시키는 사전 정지. 반전 색 + 완전 무음.",
+          "p": "0.3s negative-film dead-silence freeze frame, then the explosion.",
+          "s": "@nanyuan0412"
+        },
+        {
+          "key": "anim:sakuga:2",
+          "t": "프레임 홀드 배분 (ones/twos/threes)",
+          "d": "기본 twos(12장/초) · 최고속 타격 ones(24장) · 홀드 threes(8장). 카메라는 24fps로 매끄럽게.",
+          "p": "Animated on twos by default, on ones for the fastest strikes, on threes for held pauses; 24fps smooth camera gliding around 12fps stepped characters.",
+          "s": "rkmt / @nanyuan0412 · 원문 \"3D camera\"는 smooth로 바꿔 쓰기"
+        },
+        {
+          "key": "anim:sakuga:3",
+          "t": "간격(Spacing)과 홀드 호흡",
+          "d": "키 포즈 출발·도착은 촘촘, 중간은 성기게(이징), 모든 이동은 호. 홀드에서 완전 정지는 없다 — 머리카락·낙엽·옷자락만 3코마로 숨 쉰다.",
+          "p": "Spacing is dense when leaving and arriving at a key pose and sparse in the middle; every move travels on an arc. Holds are never frozen: hair, leaves and cloth keep breathing on threes.",
+          "s": "@frdkkors1"
+        },
+        {
+          "key": "anim:sakuga:4",
+          "t": "시선 선행 → 동작 후행",
+          "d": "회피·반격 직전, 상대 어깨나 위험 방향으로 시선이 먼저 가는 찰나를 넣는다. 대사 없이도 반응이 설득된다.",
+          "p": "A glance toward an opponent's shoulder first, then the dodge.",
+          "s": "Kling 4.5 공식 블로그"
+        },
+        {
+          "key": "anim:sakuga:5",
+          "t": "3박자 무게 베기 (suri-ashi·zanshin)",
+          "d": "과장 없이 무게감: wind-up → release → 흔들림 없는 finish. 발은 지면에 붙여 미끄러지고(도약·회전 금지), 베고 나서 1~2초 시선 고정.",
+          "p": "No squash and stretch: wind-up, release, then a dead-still finish. The feet slide along the ground (suri-ashi), never leaping or spinning. After the cut, hold the gaze for one to two seconds (zanshin).",
+          "s": "@adilinthewildtempo · 요약 영문"
+        },
+        {
+          "key": "anim:sakuga:6",
+          "t": "강한 원근선 단일 무대",
+          "d": "고가철도·기둥 줄·교량 케이블처럼 카메라가 스쳐 갈 직선 구조물을 한 무대에 고정해야 속도감이 산다.",
+          "s": "@cosmicwizard"
+        },
+        {
+          "key": "anim:sakuga:7",
+          "t": "30° Z축 종심 구도",
+          "d": "첫 프레임을 좌우 평면 대치로 두면 횡스크롤처럼 움직인다. 30° 기울어진 극단적 Z축 종심(전경→중경→배경)으로 시작.",
+          "p": "Start on a 30-degree tilted, extreme Z-axis depth composition: figures layered front to back, receding into depth — not a flat left-right standoff.",
+          "s": "@shadow_olj · 요약 영문"
+        },
+        {
+          "key": "anim:sakuga:8",
+          "t": "첫 프레임 운동량 승계",
+          "d": "Beat 1은 첫 프레임 직전으로 되감지 않고 진행 중인 운동량을 잇는다. 대각선 이동 방향(좌상→우하) 고정.",
+          "p": "Beat 1 continues the motion already in progress before frame 1 — never rewind before frame 1; diagonal travel stays locked top-left to bottom-right.",
+          "s": "Kling45AnimeSakugaStudio / Topview · 요약 영문"
+        },
+        {
+          "key": "anim:sakuga:9",
+          "t": "대립 원소는 물성으로",
+          "d": "\"강함\" 대신 물성의 대립: 가볍고 단단해 깨지는 금빛 패널 vs 무겁고 감기며 내리꽂히는 물, 만나면 증기. PHYSICS에 적는다.",
+          "s": "@higgsfield.studio"
+        },
+        {
+          "key": "anim:sakuga:10",
+          "t": "정적·대화 씬 카메라 폭주 방지",
+          "d": "일상·대화 씬에서 모델이 습관적으로 넣는 휩팬·오빗·크래시줌을 CAMERA와 NEGATIVE 양쪽에 같은 문장으로 금지. 체격 차가 크면 SCALE RULE로 상대 크기 기준을 명시.",
+          "p": "NO whip pans, NO crash zooms, NO orbiting, NO spinning, NO dutch angles.",
+          "s": "@NexlowX"
+        },
+        {
+          "key": "anim:sakuga:11",
+          "t": "Silence → Charge → Release · pose, smear, pose",
+          "d": "시간 구간을 정적 → 기 모으기 → 해방 순으로. 빠른 타격·이동은 pose, smear, pose.",
+          "p": "Silence → Charge → Release. Fast strikes: pose, smear, pose.",
+          "s": "@heytechedric"
+        },
+        {
+          "key": "anim:sakuga:12",
+          "t": "정적 동사 금지 — 연속 운동 동사로",
+          "d": "stay · lock · keeping 같은 정지 동사 대신 twists · swings · snaps · tucks · accelerates처럼 움직임이 이어지는 동사를 쓴다.",
+          "p": "twists, swings, snaps, tucks, accelerates",
+          "s": "@xmrabba"
+        },
+        {
+          "key": "anim:sakuga:13",
+          "t": "속도감엔 구체 숫자로",
+          "d": "\"fast\" · \"intense\" 같은 형용사 대신 동작 개수와 초를 적는다 — 예) 1.5초에 열 번의 연타, 인물이 화면의 3분의 1 이상 차지, 1~1.5초 단위 컷 분할.",
+          "p": "a flurry of ten punches in one and a half seconds; the subject fills at least a third of the frame.",
+          "s": "@dyyhoangaiker"
+        },
+        {
+          "key": "anim:sakuga:14",
+          "t": "dolly zoom 대신 anime multiplane vertigo",
+          "d": "돌리줌은 건물이 휘므로 금지 — 인물 화면 크기는 고정하고 평면 배경만 강체 레이어로 확대하는 멀티플레인 버티고를 쓴다.",
+          "p": "anime multiplane vertigo: every building straight and rigid, no lens distortion, no warping, no wobble.",
+          "s": "@russodev"
+        },
+        {
+          "key": "anim:sakuga:15",
+          "t": "인물 45° 회전 제한",
+          "d": "고개가 45°를 넘거나 손이 이마·볼을 가리면 머리가 리셋된다 — 화면을 향한 얼굴 회전은 45° 이내로, 감정 컷은 5~10초로 제한.",
+          "p": "keep face turned less than 45 degrees from the lens",
+          "s": "dev.to/lyric_li"
+        },
+        {
+          "key": "anim:sakuga:16",
+          "t": "오빗은 90° 쿼터 상한",
+          "d": "360° 한 바퀴 오빗 대신 90° 쿼터 오빗까지만. 카메라 무브 하나당 4~8초를 배정한다.",
+          "s": "klingv4.com"
+        },
+        {
+          "key": "anim:sakuga:17",
+          "t": "핸드헬드 지연 반응",
+          "d": "카메라가 배우·동작을 반 박자 늦게 따라잡으며 반응하게 해 생동감을 준다.",
+          "p": "react a little late and catch up",
+          "s": "@slowjow"
+        },
+        {
+          "key": "anim:sakuga:18",
+          "t": "거리 다변화 · 사건 속 기술 문장",
+          "d": "\"dynamic camera\" 같은 형용사 대신 한 씬에 거리 단어를 여러 개 놓고(클로즈업 → 풀백 → 발밑 → 오버헤드), 임팩트·스미어는 \"발이 닿는 순간 1프레임 흑백 반전\"처럼 사건 문장 속에 넣는다.",
+          "s": "@okihiro"
+        },
+        {
+          "key": "anim:sakuga:19",
+          "t": "Hard cut. 단독 줄 · 빈 회색 하늘 금지",
+          "d": "큰 거리 점프 사이에는 Hard cut.을 단독 줄로 넣는다. 낙하·비행 배경이 빈 회색 하늘이면 일반 셀로 풀리므로 스쳐 지나가는 텍스처(건물·구름·전선)를 깐다.",
+          "p": "Hard cut.",
+          "s": "@xmrabba"
+        },
+        {
+          "key": "anim:sakuga:20",
+          "t": "홀드 8~16f 복제 — 선 떨림(line boil) 0%",
+          "d": "정지 구간은 생성하지 말고 승인 원화 1장을 편집기에서 8~16프레임 반복 복제. 인비트윈은 예비→타격, 타격→안착 사이만 짧게 생성. 검수는 24fps 재생 대신 3장 키프레임 스크럽으로.",
+          "s": "niramana.ai"
+        },
+        {
+          "key": "anim:sakuga:21",
+          "t": "스미어 4종 정밀 공식",
+          "d": "대시 = 2프레임 가로 잔상 → 3프레임째 선명 / 손 스냅 = 1프레임 부채꼴 손가락 → 다음 프레임 선명 / 검격 = 초승달 리본 1~2프레임(사이엔 선명 포즈) / 그림자 출현 = 3겹 고스트 실루엣 2프레임 → 접촉 순간 단일 선명 실루엣.",
+          "p": "2-frame horizontal streak, sharp on frame 3; 1-frame fan of fingers, sharp on the next frame; curved crescent ribbon for 1–2 frames; 3 staggered ghost silhouettes for 2 frames, then one sharp silhouette on contact.",
+          "s": "@otakuu7 · 요약 영문"
+        },
+        {
+          "key": "anim:sakuga:22",
+          "t": "의도적 오프모델 · 극단 단축법 (과장 전용)",
+          "d": "과장 사쿠가의 하이라이트 1~2컷에만: 움직일 때 일부러 모델을 깨고 고무 팔다리, 머리카락 한 덩어리, 렌즈로 부푸는 머리·손·발의 극단 단축. 진지한 씬(no squash and stretch)에는 섞지 않는다.",
+          "p": "deliberately off-model in motion, rubbery limbs, hair moving as one big mass, heads, hands and feet ballooning toward the lens in extreme foreshortening.",
+          "s": "@gvsser"
+        },
+        {
+          "key": "anim:sakuga:23",
+          "t": "Blender 블로킹 → LLM 프롬프트 변환 & 비대칭 2초 홀드",
+          "d": "텍스트만으로 공간감을 잡기 어려우면 Blender로 거친 타이밍·카메라 블로킹 영상을 뽑아 LLM에 직접 보여주고 Kling 프롬프트를 뽑으면 해석 오차가 줄어든다. 배경·상대 거리까지 숫자로 고정하고, 타격 직후에는 비대칭 정지 포즈를 2초 홀드해 누가 위/아래인지 읽히게 둔다. 45초 통생성 초안으로 흐름을 본 뒤 망가진 구간(예: 2~6초)만 프롬프트를 다시 써서 교체한다.",
+          "p": "35 meters down the avenue behind [A]",
+          "s": "acrylic.so"
+        },
+        {
+          "key": "anim:sakuga:24",
+          "t": "상단 용어 사전 고정 & 초광각 어안 차단",
+          "d": "프롬프트 상단에 SLOW/ARC/HIGH SPEED/HIT STOP/Wide lenses 뜻을 1회 정의해 전 샷 일관 적용. 초광각 사용 시 둥근 구멍/어안 테두리 차단 문구 필수.",
+          "p": "no black circle, no round border and no vignette",
+          "s": "@shion_movie_creator"
+        },
+        {
+          "key": "anim:sakuga:25",
+          "t": "대화 3코마 / 동작 2코마 분리 & 제스처 중간 컷",
+          "d": "대화는 긴 정지+3코마(눈·입만), 큰 동작·웃음은 2코마(12fps)로 분리하고 모든 컷 전환은 동작 한가운데 매치컷.",
+          "p": "talk on threes with long held poses, only blinks and lips moving; lifts and laughter on twos, 12 drawings per second; every cut lands in the middle of a gesture.",
+          "s": "@higgsfield.studio"
+        },
+        {
+          "key": "anim:sakuga:26",
+          "t": "달리기 사이클 금지 → 이동 규칙 통일 & 모션 와이프",
+          "d": "초고속 전투에서 어색한 뛰기 대신 플래시 스텝(잔상 2~3겹)·지면 파쇄 도약·활공으로 이동. 잔상·꼬리·리본·파편을 컷 전환 와이프로 사용하고 카메라는 오버슈트 후 포착.",
+          "p": "NO running or walking cycles for anyone. Use afterimages, tails, ribbons, coats and flying debris as wipes. Camera overshoots and catches up.",
+          "s": "@gothicotter_deluxe"
+        },
+        {
+          "key": "anim:sakuga:27",
+          "t": ">1초 과도한 예비동작 절제 & 모션 컷 매치",
+          "d": "급습 내려치기에서 wind-up이 1초를 넘으면 느려지므로 중복 예비를 삭제. 컷 전환은 반드시 펀치·착지 발·도약·착지·방향 전환(bank) 순간에 맞춤.",
+          "p": "cut redundant wind-up over 1 second; cut on a punch, planted boot, takeoff, landing, or directional bank",
+          "s": "@valxbst"
+        },
+        {
+          "key": "anim:sakuga:28",
+          "t": "컷 리듬 규격 & 120단어 Style Bible + 0.1s 수리",
+          "d": "전투 0.8~1.5s·감정 3~5s, 연속 같은 샷 사이즈 금지, 첫 줄 0~0.5s 정지 설정 컷. Style Bible은 120단어 이하·그릴 수 있는 말만(epic/cinematic 금지 + Never 5줄). 불량 컷은 FFmpeg 앞뒤 0.1s 클린 프레임 추출 국소 수리(최대 3회). (@matinzha)",
+          "p": "combat cuts 0.8-1.5s, emotion cuts 3-5s, no consecutive same shot size, opening 0-0.5s hold",
+          "s": "@matinzha"
+        },
+        {
+          "key": "anim:sakuga:29",
+          "t": "전투 카메라 3원칙 & 쌍검·폭발 반응",
+          "d": "동행(GO WITH THE MOTION)·역행(COUNTER THE MOVEMENT, 체감 속도 2배)·바닥 로우앵글(CAMERA ON FLOOR). 쌍검 등 양손 무기는 매 전투 샷마다 반복 기재하고, 소환+타격은 한 동작으로 연결하며 폭발엔 신체 반응을 명시한다.",
+          "p": "GO WITH THE MOTION: camera travels with the blade. COUNTER THE MOVEMENT: camera moves against the attacker. CAMERA ON FLOOR: lens on ground looking up. Two swords, one in each hand. Erupting out of the ground and blasting the enemy away in one motion; thrown onto his back and slides to a stop in the crater.",
+          "s": "@aibymashadi"
+        },
+        {
+          "key": "anim:sakuga:30",
+          "t": "스미어 부정어 함정 회피 & 톤별 임팩트 프레임",
+          "d": "단축법·스미어를 쓸 때 no distortion 같은 광범위한 부정어를 넣으면 원했던 과장 동세까지 죽는다. 부정어는 최소화하고 정체성은 머리·헤어·큰 색블록으로 고정하며, 임팩트 프레임도 첫 프레임 톤(밝은 셀=고대비 잉크 / 냉회색=백광 실루엣 / 암야=명도 반전)에 맞춘다.",
+          "p": "3D render, watermark, subtitles, blurry",
+          "s": "blog.es2idea.com"
+        },
+        {
+          "key": "anim:sakuga:31",
+          "t": "480p 드래프트가 느릴 때 3교정 & 비용 원칙",
+          "d": "① 샷 수를 숫자로 못 박고 ② 투사체 1인칭 POV 등 이동·카메라 동사를 나열하며 ③ 서양풍/실사화 차단 문구를 붙인다. 비용 실측상 480p(45)→1080p(112.5) 할인이 없으므로 480p로 페이싱만 맞추고 최종 1회만 1080p 확정.",
+          "p": "30+ shots, most under 1.5 seconds. Camera rides alongside a spear at full speed. Thin Japanese anime line art, not Western, not realistic.",
+          "s": "@fishfishff"
+        },
+        {
+          "key": "anim:sakuga:32",
+          "t": "배경 작화(haikei douga) 매 프레임 이동 & 고속 밀도 변조",
+          "d": "정지 배경 줌인 대신 매 프레임 원근을 다시 그리는 배경 작화로 클로즈업에서도 입체감을 유지하고, 고속 구간에선 디테일을 과감히 생략해 속도감을 높인다.",
+          "p": "All camera movement achieved through frame-by-frame perspective drawing and continuous hand-painted background animation. Continuously traveling camera EVERY SINGLE FRAME, even during extreme close-ups. Simplify details during rapid movement. Vary drawing density dramatically according to speed.",
+          "s": "WizstarOfficial"
+        },
+        {
+          "key": "anim:sakuga:33",
+          "t": "이유 있는 레이아웃 카메라 & Lens 숫자 고정",
+          "d": "화각·조리개·피사체 거리를 숫자로 고정해 배경-인물 크기 요동을 차단하고, 카메라 무브마다 캐릭터 행동에 끌려가는 이유를 1개씩만 부여한다.",
+          "p": "Lens: 24mm (about 84°), f/4, one to two meters from the subject. One camera move per block: rises when she jumps, whips half a beat late when she turns.",
+          "s": "dramacanva.com"
+        },
+        {
+          "key": "anim:sakuga:34",
+          "t": "전경 흐림 비대칭 구도 & 문자 대체 POSITIVE CONSTRAINTS",
+          "d": "매크로 외 모든 샷에 흐릿한 전경 소품 1개 + 3분할 비대칭 + 대각선 액션선을 강제해 평면 정면 구도를 없앤다. 간판·화면·라벨의 문자 깨짐은 no text 부정어 대신 추상 색블록·픽토그램으로 대체한다.",
+          "p": "Every frame is asymmetric: the subject sits on a third, the action line runs on a diagonal, and a blurred foreground object gives depth in every shot outside macro range. All signs, screens and labels show abstract colour blocks and simple pictograms.",
+          "s": "higgsfield.studio"
+        },
+        {
+          "key": "anim:sakuga:35",
+          "t": "4연속 컬러 반전 임팩트 시퀀스 & End 프레임 <0.4px 정밀 착지",
+          "d": "클라이맥스 충돌에 단발 대신 ① 붉은 배경 검은 실루엣 → ② 보라 윤곽 흰 네거티브 → ③ 짙은 보라 배경 검은 실루엣·붉은 균열 → ④ 중앙 충돌 고대비의 4단계 컬러 반전 임팩트 프레임을 연속 지정한다. Kling 4.5 Preview는 End 프레임 착지(<0.4px)에 강하지만 부분 영상 편집을 미지원하므로 수정 컷은 처음부터 재생성/구간 교체 전제로 설계한다.",
+          "p": "Four brief anime impact frames: black silhouettes against a red burst, white negative frame with sharp violet contours, deep violet screen with black silhouettes and red cracks, then a high-contrast central collision frame.",
+          "s": "@danielojan / @0xSoulAI"
+        },
+        {
+          "key": "anim:sakuga:36",
+          "t": "플랫 2D 셀화에서 실사 광학·셔터 어휘 분리",
+          "d": "2D 셀화에 85mm f/1.4·bokeh·handheld·halation·realistic physics를 섞으면 촬영 하이브리드화. 순수 플랫 컷은 광학 어휘를 빼고 선 색·굵기·음영 단계와 프레임 수를 직접 지정.",
+          "p": "flat, no lens effects, softer painted background layer; Frames 1 to 8 hold, 9 to 14 the turn, 15 to 24 settle",
+          "s": "shotcraft.video"
+        },
+        {
+          "key": "anim:sakuga:37",
+          "t": "가독성 2원칙: 한 번에 한 정보 & 빠른 액션·느린 의미",
+          "d": "원인과 반응을 동시에 겹치면 하나만 읽히므로 순차 배치(One read at a time)한다. 서사상 안 중요한 이동은 빠르게 통과하고 의미 있는 순간(예비·충격·정지)만 홀드로 시간을 써 대비를 살린다.",
+          "s": "JohnHeibel/ClaudeAnimationBase"
+        },
+        {
+          "key": "anim:sakuga:38",
+          "t": "2D 레이어·로스트럼 카메라 어휘 & 고속 얼굴 붕괴 회피",
+          "d": "2D 셀 애니는 카메라 리그가 아니라 배경 원화 위를 이동하는 로스트럼으로 지시. 고속 전투 중 얼굴이 녹는 증상이 나면 얼굴 디테일 요구를 빼고 속도감을 스피드라인·스미어·배경 스크롤로 분산한 뒤 홀드 임팩트 프레임으로 컷 전환.",
+          "p": "cel-shaded characters over a painted background; foreground silhouettes slide faster than the distant skyline",
+          "s": "LeoYeAI/seedance-skills"
+        },
+        {
+          "key": "anim:sakuga:39",
+          "t": "한 컷 내 요소별 혼합 프레임률 & 카나다 스타일 각진 FX",
+          "d": "한 컷 안에서도 전경 빠른 이펙트는 ones(24fps), 무거운 거대 피사체는 threes/fours(6~8fps)로 분리해 시선을 유도한다. 불·번개·연기·그림자는 둥근 실사형 대신 각진 기하학적 카나다 스타일로 지정.",
+          "p": "Kanada style: angular, geometric flame/lightning shapes; wakame seaweed shadows",
+          "s": "skillsmixer.com"
+        }
+      ]
+    },
+    {
+      "id": "acting",
+      "title": "연기·입·시선",
+      "sub": "감정 단어 대신 신체 신호, 입 차트, 대사 박자",
+      "summary": [
+        "감정 단어 대신 신체 신호로 — 동공 수축, 반 박자 긴 눈깜빡임, 턱 근육, 손가락 재파지.",
+        "피격 뒤 0.5~1초 리액션 컷을 끼우고, 대사는 반응 비트 뒤 마지막 박자에 둔다.",
+        "입은 6포즈 차트, 캐릭터 시트는 빈 손·중립 포즈. 대사 중 인서트 컷으로 도망치지 않는다.",
+        "대화 중 카메라 응시 금지 — 호흡 먼저, 단어 나중. 무언 전투에선 모두 입을 다문다."
+      ],
+      "featured": [
+        "anim:acting:0",
+        "anim:acting:11"
+      ],
+      "ruleCount": 16,
+      "phraseCount": 11,
+      "rules": [
+        {
+          "key": "anim:acting:0",
+          "t": "눈·호흡 미세연기 (ITOKIRI)",
+          "d": "감정 단어 대신 신체 신호: 동공 수축, 아랫눈꺼풀 1회 떨림, 반 박자 긴 깜빡임, 눈물 안 떨어지는 습기, 턱 근육, 칼자루 다시 쥐기, 꺾였다 펴지는 무릎.",
+          "p": "Pupils contract, the lower eyelid twitches once, a half-beat-too-long blink, eyes wet but no tear falls, jaw muscle flexes, the hand re-grips the hilt, knees buckle and straighten.",
+          "s": "@adilinthewildtempo"
+        },
+        {
+          "key": "anim:acting:1",
+          "t": "피격 후 0.5~1초 리액션 컷",
+          "d": "충격이 눈으로 들어오고, 삼키고, 다시 적을 보는 얼굴 컷을 한 박자 둔다.",
+          "p": "After every hit, a 0.5–1s reaction close-up: the impact enters her eyes, she swallows it, then looks back at the enemy.",
+          "s": "@adilinthewildtempo"
+        },
+        {
+          "key": "anim:acting:2",
+          "t": "조용한 감정 씬 타임스탬프 연기",
+          "d": "카메라 이동을 줄이고 어깨 호흡·머리카락 같은 2차 물리와 시선·깜빡임을 초로 적는다. 얼굴 붕괴 없이 생동감이 산다.",
+          "p": "Subtle shoulder breathing (0–5s); one natural blink and slight eye glance right at 1.5s; night breeze ripples hair.",
+          "s": "Arui"
+        },
+        {
+          "key": "anim:acting:3",
+          "t": "6포즈 입 차트",
+          "d": "닫힘·소·대·원형·가로·치아 6포즈를 같은 얼굴 틀에(입을 가렸을 때 6칸이 완전히 같아야 함). 입술·입 내부 > 턱 > 볼·코·눈은 고정.",
+          "s": "MagicBoat AI"
+        },
+        {
+          "key": "anim:acting:4",
+          "t": "대사는 반응 비트 뒤 마지막 박자",
+          "d": "읽기 → 멈춤 → 손·눈물 같은 반응 비트가 다 끝난 뒤 대사를 배치.",
+          "s": "@dyyhoangaiker / Runware"
+        },
+        {
+          "key": "anim:acting:5",
+          "t": "빈 손·중립 포즈 시트",
+          "d": "캐릭터 시트는 중립 포즈 + 빈 손(empty hands)이어야 손 뭉개짐과 의도치 않은 소품 출현이 준다.",
+          "p": "Neutral standing pose, empty hands.",
+          "s": "@DeRonin_"
+        },
+        {
+          "key": "anim:acting:6",
+          "t": "반응 얼굴 먼저 설계",
+          "d": "펀치 자체보다 피격·상대의 반응 얼굴을 먼저 설계하고 펀치를 두 번째에 배치한다.",
+          "s": "@staylazyai"
+        },
+        {
+          "key": "anim:acting:7",
+          "t": "립싱크 1.7초 조기 오픈 + Demucs 정렬",
+          "d": "Kling은 대사 타이밍을 무시하고 최대 1.7초 일찍 입을 연다. \"drawn out\" 묘사는 발화를 더 늘리니 쓰지 말고, 재생성 대신 Demucs로 AI 음성만 분리해 빼고 편집기에서 입이 열리는 순간에 맞춰 실제 대사를 단어별로 정렬한다. (한계: 정면 샷 마이크 소실, \"hands never touch his face\"에도 턱으로 손이 가는 현상은 미해결)",
+          "s": "@Soobla"
+        },
+        {
+          "key": "anim:acting:8",
+          "t": "대사 립싱크 중 인서트 컷 도망 차단",
+          "d": "대사 씬에 손·소품 동작(예: \"pushes the throttle levers with gloved hands\")을 넣으면 Kling 4.5가 스토리보드 컷 전환으로 해석해 대사 도중 손 클로즈업 인서트 컷으로 넘긴다. 끊김 없는 얼굴 립싱크가 필요하면 비안면 손·소품 동작은 빼고 고개 회전·눈썹 표정·카메라 푸시인만 명시한다. (한계: 외부 MP3 음성 샘플로 여러 클립에 같은 성우 목소리를 복제할 수 없다)",
+          "p": "Single unbroken shot locked on the character's upper body and face, no cutaway insert shots",
+          "s": "blubiu.ai"
+        },
+        {
+          "key": "anim:acting:9",
+          "t": "대화 시선 카메라 응시 금지 & 호흡 선행",
+          "d": "대화 중 정면 렌즈 응시 버릇 차단, 호흡 먼저 대사 나중, 대사 완결까지 화자 얼굴 고정.",
+          "p": "People look at the person they talk to, never at the camera. Breath first, then the word. Every spoken line begins and ends inside its own picture, on the face of the speaker.",
+          "s": "@khaledelrefay"
+        },
+        {
+          "key": "anim:acting:10",
+          "t": "0° 고개 고정 시선 연기 & 유리창 반사 격리",
+          "d": "45° 회전 드리프트를 아예 피하려면 고개 고정+눈동자만 이동. 빗물/가로등 반사는 얼굴이 아닌 유리창에만 스치게 격리.",
+          "p": "lift the eyes toward the horizon without turning the head; Place moving reflections on the glass rather than across facial features.",
+          "s": "runtitan.io"
+        },
+        {
+          "key": "anim:acting:11",
+          "t": "무언(無言) 전투 입 다물기 규칙",
+          "d": "대사 없는 액션에서 AI가 멋대로 입을 뻐끔거리는 버릇을 막으려면 모든 입을 닫거나 악문 상태로 고정하고, 포효 컷만 예외로 지정한다.",
+          "p": "Nobody speaks a single word. Every mouth stays closed or clenched.",
+          "s": "@aibymashadi"
+        },
+        {
+          "key": "anim:acting:12",
+          "t": "슬로모션 1/6 배율·반 박자 복귀·0.5초 정적 & 2초 정지 호흡 컷",
+          "d": "슬로모션 배율과 복귀 속도를 숫자로 묶고, 대사 직전 0.5초 정적 + 발화 직후 입 닫힘을 명시한다. 초밀도 원샷 전투 중간에 2초 완전 정지 와이드 호흡 컷을 끼워 속도·피로감을 대비시킨다.",
+          "p": "time slows smoothly to about one sixth; speed returns to normal within half a beat. Half a second of quiet, then [line]. Her lips close after the line.",
+          "s": "dramacanva.com / @gvsser"
+        },
+        {
+          "key": "anim:acting:13",
+          "t": "타이밍 vs 스페이싱 분리 & on threes/fours 제한",
+          "d": "총 프레임뿐 아니라 그림이 몰리는 위치를 적어야 무게·결단이 생김. on threes/fours(6~8fps)는 드리프트 억제에 강하나 큰 동작엔 스트로빙이 나므로 동작이 작은 컷에만 제한.",
+          "p": "fast out of the first pose, easing hard into the last 3 frames",
+          "s": "shotcraft.video / scenehut.com"
+        },
+        {
+          "key": "anim:acting:14",
+          "t": "표정 급변 3박자: 정상 → 정지 → 순간 변형 스냅(Hold)",
+          "d": "충격·개그 리액션은 동작/대사 직후 짧은 정지(`freezes for a tiny beat`)를 끼운 뒤 얼굴만 순간 변형해 홀드한다. 머리·옷·소품 유지 범위를 적어 전신 SD 드리프트를 막는다.",
+          "p": "She freezes for a tiny beat, then her face snaps into an extreme anime shock expression: huge white oval eyes, tiny black dot pupils, and a long dropped jaw",
+          "s": "arcloop.ai"
+        },
+        {
+          "key": "anim:acting:15",
+          "t": "관절별 2프레임 지연 & 비대칭 눈 깜빡임·액팅 5박자",
+          "d": "모든 관절이 동시에 움직이는 기계적 동작(twinning) 방지: Shoulder(t) → Elbow(t+2) → Wrist(t+4) → Fingers(t+6) 순차 오프셋 + 양팔 시작 2프레임 어긋남. 눈 깜빡임은 대칭 금지(닫힘 3f → 홀드 1f → 열림 4+f). 큰 동작은 Thought(시선 2~3f 선행+정지 6~12f) → Anticipation(표준 4~8f/충격 1~2f) → Action → Overshoot(강체 3~5f/연질 6+f) → Settle, 낙하·중력은 홀수 비율(1:3:5:7) 가속.",
+          "s": "seanwinslow28/code-brain"
+        }
+      ]
+    },
+    {
+      "id": "isolate",
+      "title": "컷 격리·다인",
+      "sub": "이펙트 번짐·인물 끼어듦·엑스트라 증가·좌우 뒤바뀜 방지",
+      "summary": [
+        "이펙트는 'Flame exists ONLY in Shot 5'처럼 컷마다 격리하고, 컷별 등장인물을 한 줄로 명시한다.",
+        "머리색·꼬리 수·눈색은 never changes 앵커 문장으로 고정하고, 다인 headcount도 잠근다.",
+        "5명 이상은 5초마다 한 명씩 합류. 팔다리 융합을 막기 위해 2~3초당 메인 무브 1개만.",
+        "해부학적 좌우와 화면상 좌우를 따로 적고, 실루엣은 검은 채움으로 판독되게."
+      ],
+      "featured": [
+        "anim:isolate:0",
+        "anim:isolate:2"
+      ],
+      "ruleCount": 13,
+      "phraseCount": 10,
+      "rules": [
+        {
+          "key": "anim:isolate:0",
+          "t": "ONLY in Shot N 이펙트 격리",
+          "d": "오라·불꽃이 전 컷으로 번지는 것을 프롬프트 하단 한 줄로 막는다.",
+          "p": "Flame exists ONLY in Shot 5.",
+          "s": "@aiwithnaval"
+        },
+        {
+          "key": "anim:isolate:1",
+          "t": "컷별 등장인물 한 줄",
+          "d": "인물이 잘못 끼어드는 것을 컷 번호 목록으로 막는다.",
+          "p": "Character presence — both in Shots 1, 3, 5, 6; only B in Shot 2.",
+          "s": "@aiwithnaval"
+        },
+        {
+          "key": "anim:isolate:2",
+          "t": "never changes 불변 앵커",
+          "d": "캐릭터마다 절대 변하지 않는 식별자 1줄을 고정해 전투 프롬프트에 둔다.",
+          "p": "never changes: silver hair, nine black tails, red eyes",
+          "s": "@aiwithnaval"
+        },
+        {
+          "key": "anim:isolate:3",
+          "t": "다인 headcount 잠금",
+          "d": "다인 컷에서 배경 엑스트라가 늘어나는 것을 막기 위해 상단에 인원수·공간 축을 선언.",
+          "p": "\"continuity_locks\": { \"headcount\": 2, \"spatial_axis\": \"A screen-left, B screen-right\" }",
+          "s": "apimodels.app"
+        },
+        {
+          "key": "anim:isolate:4",
+          "t": "5명 이상은 5초마다 1명씩 합류",
+          "d": "한 번에 다 띄우지 말고 5초 단위로 한 명씩.",
+          "p": "nobody appears out of thin air; one new character joins every five seconds.",
+          "s": "@LainHolic"
+        },
+        {
+          "key": "anim:isolate:5",
+          "t": "캐릭터 기준 좌우 vs 화면 위치 분리",
+          "d": "\"캐릭터 자신의 오른손(빨간 장갑)\"과 \"화면상 위치(왼→중앙→오른쪽)\"를 따로 적는다. 정면·측면·후면이 바뀌어도 손·소품 방향이 안 뒤바뀐다.",
+          "s": "crepal.ai"
+        },
+        {
+          "key": "anim:isolate:6",
+          "t": "순차 교전·종료 상태·와이드 크기 앵커 & STYLE 오염 차단",
+          "d": "공격/대응을 순서대로 분리하고 끝에 누가 균형을 잃었는지 명시. \"Normal human size\" 대신 \"doorway taller than his kneeling figure\" + \"whole body visible, both feet on the ground\". 전역 STYLE엔 소품/이펙트 명칭 제외.",
+          "p": "whole body visible, both feet on the ground; doorway taller than his kneeling figure; attack and answer happen sequentially",
+          "s": "@crowey"
+        },
+        {
+          "key": "anim:isolate:7",
+          "t": "팔다리 융합 방지 & 2~3초당 메인 무브 1개",
+          "d": "그래플링·장시간 겹침에서 팔다리가 녹아 붙으면 신체 간격을 띄운 타격으로 교체하고, 한 컷 판독력을 지키려면 2~3초당 메인 무브 1개로 제한. (akool.com)",
+          "p": "strikes with a gap between bodies; limit to one main move every 2 to 3 seconds",
+          "s": "akool.com"
+        },
+        {
+          "key": "anim:isolate:8",
+          "t": "해부학적 좌우 vs 정면 화면상 좌우 이중 명시",
+          "d": "비대칭 흉터·의수·안대·무기가 컷마다 좌우 반전되지 않도록 캐릭터의 해부학적 좌우와 정면 기준 화면상 좌우를 함께 적는다.",
+          "p": "Anatomical RIGHT eye permanently shut with a vertical scar, viewer's left head-on. Iron LEFT forearm, flesh RIGHT arm.",
+          "s": "WizstarOfficial"
+        },
+        {
+          "key": "anim:isolate:9",
+          "t": "만화 패널 돌파 원테이크 화풍 전환 & I2V 외부 상대만 묘사",
+          "d": "원테이크 중 검은 테두리 만화 패널 3컷 분할→가운데 패널 돌파로 컬러 셀 애니→흑백 잉크 만화(포인트 컬러 1~2색 유지) 전환. I2V에선 첫 프레임에 이미 확정된 주인공·배경 반복 묘사를 빼고 프레임 밖에 있던 상대만 1회 전체 묘사한다.",
+          "p": "The picture splits into three comic panels with thick black borders. He bursts out through the middle panel until everything is black-and-white ink; only his cyan fire keeps its colour.",
+          "s": "@kentdhani"
+        },
+        {
+          "key": "anim:isolate:10",
+          "t": "키프레임 보간 3원칙: landing 폭·비교어 금지·Camera 이유 절",
+          "d": "MOVEMENT 끝에 `landing <progress>`(hold/anticipation/overshoot/arrival)로 보간 폭을 제어하고, TARGET END FRAME엔 \"unchanged\" 같은 비교어 대신 목적지 포즈 자체를 적는다. Camera엔 각도와 이유 절을 함께 적고, 부정 분기가 약한 구조에선 긍정형만 기재한다.",
+          "p": "a low three-quarter angle, so the silhouette stays readable",
+          "s": "alvdansen.github.io/animating-on-twos"
+        },
+        {
+          "key": "anim:isolate:11",
+          "t": "실루엣 판독성(검은 채움) & 단일 C/S 액션선",
+          "d": "포즈를 순수 검은색으로 채웠을 때(Squint & Threshold Test) 동작·감정이 1초 만에 안 읽히면 팔을 몸통에서 떼어 네거티브 스페이스 창 확보. 머리→척추→디딤발을 잇는 선은 C커브·S커브·사선 1개만 유지(지그재그 금지).",
+          "s": "derpixon.org"
+        },
+        {
+          "key": "anim:isolate:12",
+          "t": "2D 일러스트 I2V 안정성 등급표 & 첫 프레임 선별 기준",
+          "d": "움직임 크기와 선 떨림(wobble)은 비례한다. 안정(느린 눈 깜빡임 1회·단일 바람 방향 머리카락/리본) / 중간(큰 얼굴+작은 각도 고개 돌림) / 붕괴 주의(손 흔들기·물건 들기·걷기/달리기). 첫 프레임은 또렷한 선·상반신 이상 얼굴 크기·손 내리거나 프레임 밖·단순 배경.",
+          "s": "rinkaillust.com"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "title": "블러·보간·복구",
+      "sub": "모션 블러·보간·임팩트 프레임 후처리와 깨진 프레임 살리기",
+      "summary": [
+        "no motion blur는 역효과 — 스피드 라인·스미어 프레임·잔상으로 속도를 낸다.",
+        "전체 60fps 보간 금지. 보간 전 컷 경계를 복원하고 깨진 프레임은 3-Frame Repaint로만 살린다.",
+        "증상별 튜닝 한 줄: 부유→firmer stops / 과장→reduce anticipation / 경직→head lead / 산만→1 primary action.",
+        "Kling 4.5는 길이·비율을 무시하니 앱 설정에서 먼저 지정하고, Look: 은 맨 끝에 분리한다."
+      ],
+      "featured": [
+        "anim:post:7",
+        "anim:post:10"
+      ],
+      "ruleCount": 20,
+      "phraseCount": 7,
+      "rules": [
+        {
+          "key": "anim:post:0",
+          "t": "no motion blur는 역효과",
+          "d": "네거티브 채널이 없는 모델에선 \"no motion blur\" 자체가 블러 토큰이 된다. 그린 속도감으로 대체.",
+          "p": "speed lines, smear frame, streaked multiple",
+          "s": "jetreels.app"
+        },
+        {
+          "key": "anim:post:1",
+          "t": "Posterize Time 12의 한계",
+          "d": "2코마 리듬은 만들 수 있어도 이미 구워진 모션 블러는 사라지지 않는다(선명한 원본에만 효과).",
+          "s": "jetreels.app · 편집 후처리"
+        },
+        {
+          "key": "anim:post:2",
+          "t": "보간 전 컷 경계 복원",
+          "d": "RIFE 등 2프레임 보간기는 컷 경계에 2~3프레임 잔상 모핑을 만든다 → Restore Cuts로 경계 프레임을 직전 실제 프레임으로 덮기. 확산 보간기는 보간 전 Split Shots → 후 Join Shots. 설정은 배수 2x/3x/4x.",
+          "s": "CG_RestoreCuts"
+        },
+        {
+          "key": "anim:post:3",
+          "t": "중복 프레임 선감지 중간동화 (Upflow2x)",
+          "d": "일반 보간기는 A A B B 2·3코마를 구분 못 해 선이 찢어진다 → 유니크 원화만 골라 중간동화, 의도된 홀드·하드 컷은 보존.",
+          "s": "sidebandstudio/Upflow2x"
+        },
+        {
+          "key": "anim:post:4",
+          "t": "전체 60fps 보간 금지",
+          "d": "머리·눈·입에 같은 보간을 걸면 자음 폐쇄(ㅁ·ㅂ) 앞뒤가 뭉개진다(부위별 가중치로 오차 0.0563→0.0413). 깜빡임·입닫힘·임팩트 포즈가 흐물거린다.",
+          "s": "MartinDelophy"
+        },
+        {
+          "key": "anim:post:5",
+          "t": "임팩트 프레임 후반 편집 수치",
+          "d": "총 0.08~0.13초(24/30fps 3장, 60fps 6장). 0.17초를 넘으면 오류처럼 보임. 60fps: 0–1f 반전+집중선 → 2–3f 고대비 흑백 → 4–5f 반전+10° 회전 → 6–14f 컬러 복귀·홀드 → 15f~ 원속+흔들림. 반전과 흔들림은 겹치지 않게. 30fps 내보내기에서 1프레임 반전이 사라질 수 있어 최소 2프레임.",
+          "s": "clip.dor.gg · 편집 후처리"
+        },
+        {
+          "key": "anim:post:6",
+          "t": "깨진 프레임 복구 (3-Frame Repaint)",
+          "d": "녹은 1~2프레임만 [망가진 프레임, 직전 정상, 직후 정상] 3장으로 이미지 모델(2K)에 넣어 중간동화 1장만 재작화(~0.75크레딧/장). 4프레임 이상은 2×2 4K 그리드, 움직임 적은 곳은 옆 정상 프레임 복제(2코마 홀드). 선명한 의도된 스미어는 건드리지 않기.",
+          "s": "@shotbyhzee / Roboverse"
+        },
+        {
+          "key": "anim:post:7",
+          "t": "증상별 즉시 디버깅 3줄",
+          "d": "동작 정지 → 공간 이동 동사+끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged 명시.",
+          "p": "lighting unchanged",
+          "s": "hiapi.ai"
+        },
+        {
+          "key": "anim:post:8",
+          "t": "피크 얼굴 4~6프레임 연화",
+          "d": "4비트 전투(Wind-up → Strike → Impact → Recovery) 명중 피크(약 3.0초) 부근에서 얼굴·옷자락 선이 4~6프레임 부드러워지는 한계 — 피크 컷은 3장 키프레임 스크럽으로 확인하고, 필요하면 그 구간만 부분 재렌더.",
+          "s": "blubiu.ai"
+        },
+        {
+          "key": "anim:post:9",
+          "t": "외과적 5초 브릿지 · 3초 재렌더",
+          "d": "앞 6초만 뻣뻣하면 착지 프레임을 End Frame으로 480p 5초 브릿지만 저비용 리롤(회당 약 5크레딧). 자동 재시도는 3회 상한, 2회 이상 반복 오류는 규칙에 영구 추가.",
+          "s": "@xmrabba · @dngzsn37461"
+        },
+        {
+          "key": "anim:post:10",
+          "t": "키프레임 부분 수정 — 러프감 보존",
+          "d": "키프레임·스케치 부분만 고칠 때는 선의 불규칙함을 살리라는 문장을 꼭 붙인다.",
+          "p": "Keep all the little irregularities that make the drawing feel alive.",
+          "s": "@bangnikas"
+        },
+        {
+          "key": "anim:post:11",
+          "t": "증상별 즉시 튜닝 4줄 (부유·과장·경직·산만)",
+          "d": "결과를 보고 증상에 맞는 한 줄만 프롬프트에 더한다. 부유(too floaty) → firmer stops… / 과장(too broad) → reduce anticipation… / 경직(too stiff) → head lead… / 산만(too busy) → 1 primary action + 1 secondary facial change(같은 비중의 동작 2개 금지).",
+          "p": "Too floaty: firmer stops, grounded stance, clearer weight shifts\nToo broad: reduce anticipation, remove overshoot, restrained acting\nToo stiff: head lead, torso follow-through, softer hand finish, slight settling\nToo busy: 1 primary action + 1 secondary facial change",
+          "s": "veo3ai.io"
+        },
+        {
+          "key": "anim:post:12",
+          "t": "OVERRIDES: 블록 부분 패치 & 차별화된 쓰러짐 물리",
+          "d": "초안이 아쉬울 때 프롬프트 전체를 다시 쓰지 않고 맨 끝에 OVERRIDES 블록으로 문제 항목만 덮어쓰기. 다인 전투는 원펀치 KO 금지 + 인물별 다른 쓰러짐 물리(접힘·부양 추락·회전 엎어짐) 지정. (@fatkhulife)",
+          "p": "OVERRIDES (these replace anything above): nobody goes down from one punch, each knockout falls differently",
+          "s": "@fatkhulife"
+        },
+        {
+          "key": "anim:post:13",
+          "t": "맨 끝 Look: 분리 & End 프레임 동일 컷 편집 파생",
+          "d": "Kling 4.5 Preview는 프롬프트 안의 길이·비율·해상도를 무시하므로 앱 설정에서 먼저 지정. End 프레임은 첫 프레임을 편집해 파생하고 스타일은 맨 끝 Look: 한 줄로 분리. (pika.art)",
+          "p": "ending exactly as in the last frame; keep exact line art, flat cel shading and colors of the first frame",
+          "s": "pika.art"
+        },
+        {
+          "key": "anim:post:14",
+          "t": "초 단위 PHYSICS 전용 타임라인 분리 작성",
+          "d": "액션·카메라 블록과 섞지 않고 PHYSICS 00–04s / 04–09s 식으로 비·연기·열기·파편·잔향 등 물리 변화만 별도 초 단위 타임라인으로 분리. (@otakuu7)",
+          "p": "PHYSICS 00-04s: rain ripples and drips; 04-09s: pavement cracks, shockwave pushes rain outward; broken debris persists",
+          "s": "@otakuu7"
+        },
+        {
+          "key": "anim:post:15",
+          "t": "Kling 4.5 vs Higgsfield Anime Studio 동시 비교 분업",
+          "d": "동일 프롬프트·레퍼런스 3장(시트 2+배경 1)·15s·1080p·동일 가격 기준 비교: Kling 4.5는 거친 잉크/해칭 질감·더 많은 모션·역동적 카메라·스크립트 끝 비트 완주에 강하고, Higgsfield Anime Studio는 스미어 없는 예리한 타격·표정 풍부한 큰 얼굴 클로즈업·원화를 길게 홀드하는 수작화 리듬에 강하다 → 역동적 카메라·스크립트 완주 컷은 Kling 4.5, 얼굴 클로즈업·깔끔한 타격 홀드 컷은 Anime Studio로 컷 성격별 분업.",
+          "s": "@eto_andrii"
+        },
+        {
+          "key": "anim:post:16",
+          "t": "84테이크 편향 진단: 2회 시드 동일 오류는 구조 수정",
+          "d": "그림은 버티고(71/80) 움직임에서 절반 이상 탈락(이유 없는 발명 동작·접촉 오차·벡터 슬라이딩·소품 팽창). 2회 시드가 같은 오류를 반복하면 모델 편향이므로 시드 리롤 대신 키/프레임 수리나 프롬프트 구조 변경으로 전환.",
+          "s": "alvdansen.github.io"
+        },
+        {
+          "key": "anim:post:17",
+          "t": "고속 전투 모델 분업(Kling vs Seedance) & 9그리드 저작권 오탐 주의",
+          "d": "Kling 4.5는 카메라·물리·<0.4px 끝 착지에 강하지만 초고속 전투 얼굴/의상 흐림이 반복 보고된다. Seedance 2.6은 고속 얼굴·미세 표정 유지가 우세(저작권 거절 주의). 최근 Kling 4.5 NSFW 오탐·9그리드 파생 저작권 체크 오탐이 늘고 있어 중요 컷은 단컷/소수 프레임 백업을 둔다.",
+          "s": "@0xSoulAI"
+        },
+        {
+          "key": "anim:post:18",
+          "t": "립싱크 1~2프레임 선행(40~80ms) & Kling 4.5 vs MAGI 2.5 보스전 비교",
+          "d": "대사 후처리 시 모음 입모양(A/O/E)은 파형 피크보다 1~2프레임(40~80ms) 먼저 열어야 자연스럽고, 타격은 접촉 정확 프레임에 소리 → 바로 다음 프레임에 흔들림·파티클·임팩트 플래시 배치. 보스전 비교: Kling 4.5 Preview=클로즈업·표정·밀도 높은 공방, MAGI 2.5=역동 카메라·폭발·애니 임팩트 프레임.",
+          "s": "derpixon.org / @wavespeed_ai"
+        },
+        {
+          "key": "anim:post:19",
+          "t": "Kling 4.5 이중 필터 우회 V2 & 부정어 0~1줄 원칙",
+          "d": "IP/저작권·민감 안전 필터가 둘 다 `NSFW / Restricted content detected`로 뭉쳐 뜬다. `choking / neck grab / blood / gore`와 긴 부정어 목록 자체가 금지어 오탐을 부르므로 부정어는 0~1줄(`No on-screen text.`)만 두고 기술명은 순수 시각 묘사로 바꾼다. 신규 생성 첫 프레임 5초 테스트→480p 드래프트→1080p 확정.",
+          "s": "Ashen-Builds/kling-anime-fight-prompting"
+        }
+      ]
+    }
+  ]
+}
