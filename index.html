@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1015">
 <meta name="color-scheme" content="dark">
-<title>Kling Anime Rules — 2D 애니메이팅 규칙 파서</title>
+<title>Kling Anime Rules v2 — 2D 애니메이팅 규칙 파서</title>
 <style>
 :root{
   --bg:#0d1015;
@@ -19,6 +19,10 @@
   --accent-ink:#06212e;
   --good:#5fd08f;
   --warn:#f2b24c;
+  --s-kling:#7dd3fc;
+  --s-uni:#5fd08f;
+  --s-post:#f2b24c;
+  --s-multi:#c4a4ff;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg); -webkit-text-size-adjust:100%; scroll-padding-top:16px}
@@ -40,6 +44,7 @@ button{cursor:pointer}
 .hero{display:flex; flex-direction:column; gap:8px; min-width:0}
 .kicker{font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.02em}
 h1{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
+.revline{display:inline-flex; align-items:center; align-self:flex-start; min-height:24px; padding:0 9px; border-radius:7px; background:rgba(125,211,252,.14); color:var(--accent); font-size:12px; font-weight:700}
 .lede{font-size:13.5px; color:var(--muted); line-height:1.6}
 .meta{display:flex; flex-wrap:wrap; gap:6px}
 .tag{display:inline-flex; align-items:center; min-height:28px; padding:0 10px; border-radius:999px; background:var(--fill); color:var(--muted); font-size:12px; font-weight:600; white-space:nowrap}
@@ -63,6 +68,8 @@ h1{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--accent); border-color:transparent; color:var(--accent-ink); font-weight:700}
 .chip small{font-size:11.5px; opacity:.72; margin-left:4px; font-weight:600}
+.chip.scope{font-size:12.5px; padding:0 11px; min-height:40px}
+.chip.scope[aria-pressed="true"]{background:var(--fill); color:var(--text); border-color:var(--accent)}
 
 /* status line */
 .statusrow{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
@@ -88,10 +95,26 @@ h1{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
 
 /* rule card */
 .rule{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:13px 14px; display:flex; flex-direction:column; gap:7px; min-width:0}
-.rule-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+.rule-top{display:flex; align-items:baseline; gap:8px; min-width:0; flex-wrap:wrap}
 .rule-no{flex:none; font-size:11.5px; font-weight:700; color:var(--faint); font-variant-numeric:tabular-nums; letter-spacing:.02em; padding-top:2px}
-.rule-t{font-size:15px; font-weight:700; line-height:1.45; min-width:0}
+.rule-t{font-size:15px; font-weight:700; line-height:1.45; min-width:0; flex:1 1 100%}
+.badges{display:flex; flex-wrap:wrap; gap:5px; margin-top:1px}
+.badge{display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; border:1px solid transparent}
+.badge.scope{background:rgba(125,211,252,.13); color:var(--s-kling)}
+.badge.scope.universal-2d{background:rgba(95,208,143,.13); color:var(--s-uni)}
+.badge.scope.post-edit{background:rgba(242,178,76,.13); color:var(--s-post)}
+.badge.scope.multi-model{background:rgba(196,164,255,.13); color:var(--s-multi)}
+.badge.ver{background:var(--fill); color:var(--muted); font-weight:600}
+.badge.ver.official{background:rgba(125,211,252,.2); color:#bfe9ff}
+.badge.ver.study{background:rgba(95,208,143,.16); color:#b9f0d1}
+.badge.ver.anecdote{background:rgba(242,178,76,.12); color:#f6d391}
 .rule-d{font-size:13.5px; color:var(--muted); line-height:1.62}
+.when,.caveat{font-size:12.5px; line-height:1.58; border-radius:10px; padding:8px 10px}
+.when{background:rgba(125,211,252,.07); color:#cfe6f5}
+.caveat{background:rgba(242,178,76,.07); color:#e9d4a6}
+.when b,.caveat b{font-weight:700; margin-right:5px}
+.when b{color:var(--accent)}
+.caveat b{color:var(--warn)}
 .phrase{background:var(--fill); border-radius:12px; padding:10px 10px 10px 12px; display:flex; flex-direction:column; gap:8px; min-width:0}
 .phrase code{display:block; font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; color:#dbe7f5}
 .copy{align-self:flex-end; min-height:44px; padding:0 14px; border:0; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:13px; font-weight:700; white-space:nowrap; transition:transform 120ms ease-out, background-color 140ms ease-out}
@@ -99,6 +122,7 @@ h1{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
 .copy.done{background:var(--good); color:#052414}
 .copy.fail{background:var(--warn); color:#2a1a00}
 .rule-src{font-size:11.5px; color:var(--faint); line-height:1.45}
+.rule-merged{font-size:11px; color:var(--faint); line-height:1.45}
 mark{background:rgba(125,211,252,.28); color:inherit; border-radius:3px; padding:0 1px}
 
 /* checkpoints */
@@ -130,7 +154,8 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
   <header class="hero">
     <span class="kicker">2D ANIME · KLING 4.5 ANIMATING RULES</span>
     <h1>Kling Anime Rules</h1>
-    <p class="lede">2D 애니메이팅·클링 4.5 규칙을 모은 공개 파서예요. 제목·설명·영문 구문·출처로 찾고, 영문 구문은 한 번에 복사해 프롬프트에 붙여 넣으세요.</p>
+    <span class="revline" id="revline">v2 · 2027-01-01 감사 반영</span>
+    <p class="lede">121개 규칙을 전수 감사해 중복 병합·충돌 조건 분리·공식 문서 재검증을 거친 v2입니다. 제목·설명·영문 구문·출처·조건으로 찾고, 영문 구문은 한 번에 복사해 프롬프트에 붙여 넣으세요.</p>
     <div class="meta" id="meta">
       <span class="tag">불러오는 중…</span>
     </div>
@@ -141,13 +166,14 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
     </div>
   </header>
 
-  <section class="controls" aria-label="검색과 카테고리">
+  <section class="controls" aria-label="검색과 필터">
     <div class="searchbox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="제목·설명·영문 구문·출처 검색" aria-label="규칙 검색">
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="제목·설명·영문 구문·조건·출처 검색" aria-label="규칙 검색">
       <button type="button" id="clearQ" hidden aria-label="검색어 지우기">지우기</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+    <div class="chips" id="scopeChips" role="group" aria-label="scope 필터"></div>
   </section>
 
   <div class="statusrow">
@@ -162,7 +188,7 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
   <footer>
     <span id="footMeta">Kling Anime Rules</span>
     <span>데이터: <a href="https://raw.githubusercontent.com/1jsotkfkd-netizen/kling-anime-rules/main/rules.json" target="_blank" rel="noopener">rules.json</a> · 저장소: <a href="https://github.com/1jsotkfkd-netizen/kling-anime-rules" target="_blank" rel="noopener">1jsotkfkd-netizen/kling-anime-rules</a></span>
-    <span>출처 표기(<code>s</code>)는 각 규칙을 공개한 원문 작성자·사이트의 핸들입니다.</span>
+    <span>출처 표기(<code>s</code>)는 각 규칙을 공개한 원문 작성자·사이트 핸들입니다. <code>verified</code> 등급은 공식·실측·제작자 다수·단일 사례·작화 원칙 다섯 가지입니다.</span>
   </footer>
 </div>
 
@@ -172,11 +198,13 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
   var RAW_URL = 'https://raw.githubusercontent.com/1jsotkfkd-netizen/kling-anime-rules/main/rules.json';
   var DATA = null;
   var cat = 'all';
+  var scope = 'all';
   var q = '';
   var chkOn = {};
   var elQ = document.getElementById('q');
   var elClear = document.getElementById('clearQ');
   var elChips = document.getElementById('chips');
+  var elScopeChips = document.getElementById('scopeChips');
   var elList = document.getElementById('list');
   var elCount = document.getElementById('count');
   var elMeta = document.getElementById('meta');
@@ -199,11 +227,18 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
     }
     return out + esc(s.slice(i));
   }
-  function ruleText(r){
-    return (r.t || '') + '\n' + (r.d || '') + '\n' + (r.p || '') + '\n' + (r.s || '');
-  }
   function stateHTML(title, body, actions){
     return '<div class="state"><b>' + esc(title) + '</b><span>' + body + '</span>' + (actions || '') + '</div>';
+  }
+  function scopeLabel(id){
+    var list = (DATA && DATA.scopes) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label;
+    return id || '';
+  }
+  function verLabel(id){
+    var list = (DATA && DATA.verifiedLevels) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label;
+    return id || '';
   }
 
   function load(){
@@ -226,6 +261,7 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
   function renderError(err){
     elMeta.innerHTML = '<span class="tag">rules.json을 못 읽었어요</span>';
     elChips.innerHTML = '';
+    elScopeChips.innerHTML = '';
     elCount.textContent = '불러오기 실패';
     elChkWrap.hidden = true;
     elHint.textContent = '';
@@ -241,14 +277,18 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
     if (rb) rb.addEventListener('click', load);
   }
   function buildMeta(){
+    var a = DATA.audit || {};
+    var rev = DATA.revisionLabel || ('v' + (DATA.revision || 1) + ' · ' + DATA.version);
+    document.getElementById('revline').textContent = rev;
     elMeta.innerHTML =
       '<span class="tag">버전<b>' + esc(DATA.version) + '</b></span>' +
-      '<span class="tag">라운드<b>' + esc(DATA.round) + '차</b></span>' +
-      '<span class="tag">범위<b>' + esc(DATA.section) + '</b></span>' +
-      '<span class="tag">규칙<b>' + esc(DATA.totalRules) + '</b></span>' +
+      '<span class="tag">규칙<b>' + esc(DATA.totalRules) + '</b>' + (a.before ? ' <span style="color:var(--faint);font-weight:600">(' + esc(a.before) + '→' + esc(a.after) + ')</span>' : '') + '</span>' +
       '<span class="tag">영문 구문<b>' + esc(DATA.totalPhrases) + '</b></span>' +
-      '<span class="tag">체크포인트<b>' + esc((DATA.checkpoints || []).length) + '</b></span>';
-    elFoot.textContent = 'Kling Anime Rules · v' + DATA.version + ' · ' + DATA.round + '차 · ' + DATA.section +
+      '<span class="tag">체크포인트<b>' + esc((DATA.checkpoints || []).length) + '</b></span>' +
+      '<span class="tag">라운드<b>' + esc(DATA.round) + '차 · ' + esc(DATA.section) + '</b></span>' +
+      (a.mergedInto ? '<span class="tag">병합 흡수<b>' + esc(a.mergedInto) + '</b></span>' : '') +
+      (a.conflictsResolved ? '<span class="tag">충돌 해소<b>' + esc(a.conflictsResolved) + '</b></span>' : '');
+    elFoot.textContent = 'Kling Anime Rules · ' + rev + ' · ' + DATA.round + '차 · ' + DATA.section +
       ' · 규칙 ' + DATA.totalRules + '개 · 영문 구문 ' + DATA.totalPhrases + '개 · 체크포인트 ' + (DATA.checkpoints || []).length + '개';
   }
   function buildChips(){
@@ -258,15 +298,32 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
       h += '<button type="button" class="chip" data-cat="' + esc(c.id) + '" aria-pressed="' + (cat === c.id) + '">' + esc(c.title) + '<small>' + esc(c.rules.length) + '</small></button>';
     }
     elChips.innerHTML = h;
+    var scopes = DATA.scopes || [];
+    var counts = {all: 0};
+    for (var j = 0; j < DATA.categories.length; j++){
+      var rs = DATA.categories[j].rules;
+      for (var k = 0; k < rs.length; k++){
+        counts[rs[k].scope] = (counts[rs[k].scope] || 0) + 1;
+        counts.all++;
+      }
+    }
+    var sh = '<button type="button" class="chip scope" data-scope="all" aria-pressed="' + (scope === 'all') + '">scope 전체<small>' + counts.all + '</small></button>';
+    for (var m = 0; m < scopes.length; m++){
+      var s = scopes[m];
+      sh += '<button type="button" class="chip scope" data-scope="' + esc(s.id) + '" aria-pressed="' + (scope === s.id) + '" title="' + esc(s.desc) + '">' + esc(s.label) + '<small>' + (counts[s.id] || 0) + '</small></button>';
+    }
+    elScopeChips.innerHTML = sh;
   }
   function setChipState(){
     var bs = elChips.querySelectorAll('.chip');
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].dataset.cat === cat ? 'true' : 'false');
+    var ss = elScopeChips.querySelectorAll('.chip');
+    for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', ss[j].dataset.scope === scope ? 'true' : 'false');
   }
-  function matches(r, n){
-    if (!n) return true;
-    return ((r.t || '') + '\n' + (r.d || '') + '\n' + (r.p || '') + '\n' + (r.s || '')).toLowerCase().indexOf(n) >= 0;
+  function hay(r){
+    return ((r.t || '') + '\n' + (r.d || '') + '\n' + (r.p || '') + '\n' + (r.s || '') + '\n' + (r.when || '') + '\n' + (r.caveat || '') + '\n' + scopeLabel(r.scope) + '\n' + verLabel(r.verified)).toLowerCase();
   }
+  function matches(r, n){ return hay(r).indexOf(n) >= 0; }
   function render(){
     if (!DATA) return;
     var needle = q.trim().toLowerCase();
@@ -279,6 +336,7 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
       var rules = [];
       for (var j = 0; j < c.rules.length; j++){
         var r = c.rules[j];
+        if (scope !== 'all' && r.scope !== scope) continue;
         if (!needle || catHit || matches(r, needle)) rules.push(r);
       }
       if (!rules.length) continue;
@@ -291,45 +349,50 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
         html += '</ul>';
       }
       for (var k = 0; k < rules.length; k++){
-        var r = rules[k];
-        var num = String(c.rules.indexOf(r) + 1);
+        var rr = rules[k];
+        var idx = c.rules.indexOf(rr) + 1;
+        var num = String(idx);
         if (num.length < 2) num = '0' + num;
         totalRules++;
-        html += '<article class="rule" data-key="' + esc(r.key) + '">';
-        html += '<div class="rule-top"><span class="rule-no">#' + num + '</span><h3 class="rule-t">' + hl(r.t, needle) + '</h3></div>';
-        if (r.d) html += '<p class="rule-d">' + hl(r.d, needle) + '</p>';
-        if (r.p){
+        html += '<article class="rule" data-key="' + esc(rr.key) + '" data-scope="' + esc(rr.scope) + '" data-verified="' + esc(rr.verified) + '">';
+        html += '<div class="rule-top"><span class="rule-no">#' + num + '</span><h3 class="rule-t">' + hl(rr.t, needle) + '</h3></div>';
+        html += '<div class="badges"><span class="badge scope ' + esc(rr.scope) + '">' + esc(scopeLabel(rr.scope)) + '</span><span class="badge ver ' + esc(rr.verified) + '">' + esc(verLabel(rr.verified)) + '</span></div>';
+        if (rr.d) html += '<p class="rule-d">' + hl(rr.d, needle) + '</p>';
+        if (rr.when) html += '<p class="when"><b>언제</b> ' + hl(rr.when, needle) + '</p>';
+        if (rr.p){
           totalPhrases++;
-          html += '<div class="phrase"><code>' + hl(r.p, needle) + '</code><button type="button" class="copy" data-copy-key="' + esc(r.key) + '">복사</button></div>';
+          html += '<div class="phrase"><code>' + hl(rr.p, needle) + '</code><button type="button" class="copy" data-copy-key="' + esc(rr.key) + '">복사</button></div>';
         }
-        if (r.s) html += '<p class="rule-src">출처 · ' + hl(r.s, needle) + '</p>';
+        if (rr.caveat) html += '<p class="caveat"><b>주의</b> ' + hl(rr.caveat, needle) + '</p>';
+        if (rr.s) html += '<p class="rule-src">출처 · ' + hl(rr.s, needle) + '</p>';
+        if (rr.mergedFrom && rr.mergedFrom.length && DATA.audit) html += '<p class="rule-merged">병합 원본 · ' + esc(rr.mergedFrom.join(', ')) + '</p>';
         html += '</article>';
       }
       html += '</section>';
     }
     elList.innerHTML = html;
     if (!totalRules){
-      elList.innerHTML = '<div class="state"><b>검색 결과가 없어요</b><span>다른 키워드로 찾아보거나 카테고리를 «전체»로 바꿔 보세요.</span><button type="button" class="btn" id="resetFilter">검색·필터 지우기</button></div>';
+      elList.innerHTML = '<div class="state"><b>검색 결과가 없어요</b><span>다른 키워드로 찾아보거나 카테고리·scope 필터를 «전체»로 바꿔 보세요.</span><button type="button" class="btn" id="resetFilter">검색·필터 지우기</button></div>';
       var rf = document.getElementById('resetFilter');
-      if (rf) rf.addEventListener('click', function(){ q = ''; cat = 'all'; elQ.value = ''; elClear.hidden = true; setChipState(); render(); });
+      if (rf) rf.addEventListener('click', function(){ q = ''; cat = 'all'; scope = 'all'; elQ.value = ''; elClear.hidden = true; setChipState(); render(); });
     }
-    elCount.innerHTML = needle || cat !== 'all'
+    elCount.innerHTML = needle || cat !== 'all' || scope !== 'all'
       ? '결과 <b>' + totalRules + '</b>개 규칙 · 영문 구문 <b>' + totalPhrases + '</b>개'
       : '전체 <b>' + totalRules + '</b>개 규칙 · 영문 구문 <b>' + totalPhrases + '</b>개';
-    elHint.textContent = (needle || cat !== 'all') ? '영문 구문 «복사»를 누르면 바로 복사돼요' : '영문 구문 버튼을 누르면 바로 복사돼요';
-    var showChk = DATA.checkpoints && DATA.checkpoints.length && !needle;
+    elHint.textContent = (needle || cat !== 'all' || scope !== 'all') ? '영문 구문 «복사»를 누르면 바로 복사돼요' : '영문 구문 버튼을 누르면 바로 복사돼요';
+    var showChk = DATA.checkpoints && DATA.checkpoints.length && !needle && cat === 'all' && scope === 'all';
     elChkWrap.hidden = !showChk;
     if (showChk){
       var ch = '<details class="chk" id="chkDetails"><summary><span>✅ 드래프트 검수 체크포인트 ' + DATA.checkpoints.length + '</span><span class="chev">▼</span></summary><div class="chk-list">';
-      for (var m = 0; m < DATA.checkpoints.length; m++){
-        var it = DATA.checkpoints[m];
+      for (var mm = 0; mm < DATA.checkpoints.length; mm++){
+        var it = DATA.checkpoints[mm];
         var on = !!chkOn[it.id];
         ch += '<div class="chk-item' + (on ? ' on' : '') + '" data-chk="' + esc(it.id) + '" role="checkbox" aria-checked="' + on + '" tabindex="0"><span class="box">' + (on ? '✓' : '') + '</span><span>' + esc(it.t) + (it.d ? '<small>' + esc(it.d) + '</small>' : '') + '</span></div>';
       }
       ch += '</div></details>';
       elChkWrap.innerHTML = ch;
       var det = document.getElementById('chkDetails');
-      try { det.open = (cat === 'all'); } catch (e) {}
+      try { det.open = true; } catch (e) {}
     } else {
       elChkWrap.innerHTML = '';
     }
@@ -388,7 +451,11 @@ footer a{color:var(--muted); text-decoration:underline; text-underline-offset:2p
     }
     var chip = t && t.closest ? t.closest('.chip') : null;
     if (chip){
-      cat = chip.dataset.cat || 'all';
+      if (chip.dataset.scope !== undefined && chip.dataset.scope !== null && chip.classList.contains('scope')){
+        scope = chip.dataset.scope || 'all';
+      } else {
+        cat = chip.dataset.cat || 'all';
+      }
       setChipState();
       render();
       return;
