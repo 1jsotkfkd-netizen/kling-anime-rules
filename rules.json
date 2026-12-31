@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 4,
-  "revisionLabel": "v2.2 · 2027-01-01 03:09 공식 스펙 감사 반영",
+  "revision": 5,
+  "revisionLabel": "v2.3 · 2027-01-01 04:09 실전 포스트모템 감사 반영",
   "updatedAt": "2027-01-01",
-  "round": 37,
+  "round": 38,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -1096,9 +1096,9 @@
         {
           "key": "anim:isolate:end-state-scale",
           "t": "종료 상태 선언 & 와이드 크기 앵커 & STYLE 오염 차단",
-          "d": "샷 끝에 누가 균형을 잃었는지(end state)를 적는다. \"Normal human size\"는 거인화를 못 막으므로 doorway taller than his kneeling figure + whole body visible, both feet on the ground처럼 비교 대상으로 크기를 고정한다. 전역 STYLE 블록엔 부적·번개 같은 소품·이펙트 명칭을 넣지 말고 렌더링 질감만 적어, 나오면 안 되는 컷에 새는 것을 막는다.",
+          "d": "샷 끝에 누가 균형을 잃었는지(end state)를 적는다. \"Normal human size\"는 거인화를 못 막으므로 doorway taller than his kneeling figure + whole body visible, both feet on the ground처럼 비교 대상으로 크기를 고정한다. 전역 STYLE 블록엔 부적·번개 같은 소품·이펙트 명칭을 넣지 말고 렌더링 질감만 적어, 나오면 안 되는 컷에 새는 것을 막는다. 실측 주의(dev.to/mihai_leanzero): 'confident ink lines' + 'hard shadows'를 스타일 블록에 넣으면 미국 코믹스 화풍으로 쏠린다. 중간에 벗는 모자·망토 같은 가변 소품은 공유 스타일 블록에서 빼고, 씬에서 'no cap' 같은 부정어 대신 'bare-headed, loose hair' 같은 긍정 상태로 덮어쓴다.",
           "p": "whole body visible, both feet on the ground; doorway taller than his kneeling figure",
-          "s": "@crowey",
+          "s": "@crowey · dev.to/mihai_leanzero",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "크기가 다른 둘의 대결, 샷 종료 포즈를 못 박을 때, 글로벌 STYLE 블록을 쓸 때.",
@@ -1329,8 +1329,8 @@
         {
           "key": "anim:post:draft-ladder",
           "t": "드래프트 사다리 — 5초 테스트 → 480p → 1080p, 할인 없음",
-          "d": "새 아이디어·필터가 의심되는 컷은 5초 테스트로 먼저 통과를 확인하고 → 480p 드래프트로 페이싱·안무를 검수하고 → 최종 1회만 1080p로 확정한다. 공식 요금은 480p $0.066/s, 1080p $0.246/s이고, 드래프트에서 1080p로 올려도 1080p 요금($0.246/s)을 그대로 내므로 할인이 없다(드래프트 요금은 별도). 드래프트→1080p 변환은 성공 후 14일 이내.",
-          "s": "kling.ai 공식 가격표 · @fishfishff · Ashen-Builds",
+          "d": "새 아이디어·필터가 의심되는 컷은 5초 테스트로 먼저 통과를 확인하고 → 480p 드래프트로 페이싱·안무를 검수하고 → 최종 1회만 1080p로 확정한다. 공식 요금은 480p $0.066/s, 1080p $0.246/s이고, 드래프트에서 1080p로 올려도 1080p 요금($0.246/s)을 그대로 내므로 할인이 없다(드래프트 요금은 별도). 드래프트→1080p 변환은 성공 후 14일 이내. 고속 전투 구간은 30프레임 컨택트 시트만 보면 깨진 웅크림을 놓치므로 8fps로 따로 검수한다. 다음 클립으로 이어 붙일 땐 뒷모습으로 끝내지 말고 허리 위 정면 얼굴이 보이는 차분한 샷으로 마무리한다(dev.to/mihai_leanzero).",
+          "s": "kling.ai 공식 가격표 · @fishfishff · Ashen-Builds · dev.to/mihai_leanzero",
           "scope": "kling45",
           "verified": "official",
           "when": "45초 클립을 확정하기 전 비용·검수 순서를 정할 때.",
