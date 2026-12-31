@@ -20,8 +20,9 @@
 - **Raw JSON**: <https://raw.githubusercontent.com/1jsotkfkd-netizen/kling-anime-rules/main/rules.json>
 - **저장소**: <https://github.com/1jsotkfkd-netizen/kling-anime-rules>
 
-> GitHub Pages가 아직 켜지기 전이면 저장소의 `index.html`을 바로 열거나, 내려받은 폴더에서
-> `python3 -m http.server 8000` 후 <http://localhost:8000/>로 열면 뷰어가 동작합니다.
+> GitHub Pages는 `gh-pages` 브랜치(루트)에서 배포됩니다. `main`과 같은 내용이며, `main`을 고친 뒤에는
+> `gh-pages`에도 함께 push하면 뷰어에 반영됩니다. 내려받은 폴더에서는
+> `python3 -m http.server 8000` 후 <http://localhost:8000/>로 열어도 뷰어가 동작합니다.
 
 ## 파일
 
