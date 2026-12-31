@@ -1,11 +1,11 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 2,
-  "revisionLabel": "v2 · 2027-01-01 감사 반영",
-  "updatedAt": "2027-01-01T01:18:45+09:00",
-  "round": 35,
-  "section": "§16~§30",
+  "revision": 3,
+  "revisionLabel": "v2.1 · 2027-01-01 02:09 상시 감사 반영",
+  "updatedAt": "2027-01-01",
+  "round": 36,
+  "section": "§31",
   "audit": {
     "date": "2027-01-01",
     "before": 121,
@@ -15,8 +15,8 @@
     "conflictsResolved": 12,
     "note": "121개 전수 감사: 중복 병합·충돌 조건 분리·1차 출처 재검증(공식 문서·실측 연구) 반영"
   },
-  "totalRules": 79,
-  "totalPhrases": 68,
+  "totalRules": 81,
+  "totalPhrases": 70,
   "totalCheckpoints": 14,
   "scopes": [
     {
@@ -207,13 +207,13 @@
         {
           "key": "anim:contact:budget",
           "t": "프롬프트·복잡도 예산 (80/20 + 몸·카메라 2축 + Style Bible 120단어)",
-          "d": "달리기·휘두르기까지 다 지시하면 오히려 어색해진다 — 80%는 모델에 맡기고 얼굴 찌그러짐·탄성 반동·거리 변화·타격 정지처럼 20% 전환점만 정밀 지정한다. 몸 동작이 복잡하면 카메라는 단순하게, 카메라가 크게 움직이면 몸은 단순하게. 스타일 설명은 120단어 이하, 그릴 수 있는 말만 쓰고 epic·cinematic은 넣지 않으며 Never는 5줄 이내.",
+          "d": "달리기·휘두르기까지 다 지시하면 오히려 어색해진다 — 80%는 모델에 맡기고 얼굴 찌그러짐·탄성 반동·거리 변화·타격 정지처럼 20% 전환점만 정밀 지정한다. 몸 동작이 복잡하면 카메라는 단순하게, 카메라가 크게 움직이면 몸은 단순하게. 스타일 설명은 120단어 이하, 그릴 수 있는 말만 쓰고 epic·cinematic은 넣지 않으며 Never는 5줄 이내. 샷당 단어 밀도 참고: 45초에 787단어(샷당 ~21단어)는 포즈가 길게 정지했고, 8초 500~713단어·45초 1,300~2,500단어(샷당 ~42단어)에서 속도가 살았다.",
           "p": "Drawable words only — no \"epic\", no \"cinematic\". A complex body move keeps the camera simple; a big camera move keeps the body simple.",
           "s": "@nanyuan0412 · @riemann_sloth_1027 · @matinzha",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "프롬프트 초안을 다듬을 때, 그리고 스타일 블록을 쓸 때.",
-          "caveat": "섬세한 실내 미세표정·울음 연기는 아직 취약하므로 그 컷만 예외적으로 더 구체로 지시한다. 어두운 옷+어두운 배경은 윤곽부터 녹으니 명도 대비를 확보.",
+          "caveat": "섬세한 실내 미세표정·울음 연기는 아직 취약하므로 그 컷만 예외적으로 더 구체로 지시한다. 어두운 옷+어두운 배경은 윤곽부터 녹으니 명도 대비를 확보. 단 1,646단어 Precision 모드 테스트는 오히려 느렸다(단어 수만 늘린다고 빨라지지 않으며 Director/Precision 모드 차이도 함께 영향).",
           "mergedFrom": [
             "anim:contact:5",
             "anim:contact:8",
@@ -578,7 +578,7 @@
           "s": "@shadow_olj · @cosmicwizard · higgsfield.studio · @xmrabba",
           "scope": "kling45",
           "verified": "practitioner",
-          "when": "액션·드라마의 와이드·미디엄 샷. 미세 표정 클로즈업·대화 정면 컷에는 전경 흐림·대각선을 빼고 쓴다.",
+          "when": "액션·드라마의 와이드·미디엄 샷. 미세 표정 클로즈업·대화 정면 컷에는 전경 흐림·대각선을 빼고 쓴다. 난간·벽 등 지형 상호작용 전투는 쓰기 전 작은 평면도에 밀침·던짐·달리기 화살표를 먼저 그린다(@callsheetlab).",
           "caveat": "대화 씬에 30° Z축·비대칭을 강제하면 두 사람 시선이 어긋나 보인다.",
           "mergedFrom": [
             "anim:sakuga:6",
@@ -857,8 +857,8 @@
         "anim:acting:micro-signals",
         "anim:acting:sheet-chart"
       ],
-      "ruleCount": 11,
-      "phraseCount": 10,
+      "ruleCount": 12,
+      "phraseCount": 11,
       "rules": [
         {
           "key": "anim:acting:micro-signals",
@@ -1014,6 +1014,18 @@
           "mergedFrom": [
             "anim:acting:15"
           ]
+        },
+        {
+          "key": "anim:acting:ots-hit-cut",
+          "t": "강타 순간 얼굴 뭉개짐: 볼/수염 묘사 제거만으론 부족 → 어깨너머(OTS) 타격 + 클린 클로즈업 컷",
+          "d": "정면으로 큰 타격이 꽂히면 출렁임 묘사를 지워도 코·턱이 접히는 붕괴가 반복된다. 타격 순간 카메라를 피격자 어깨너머(over-the-shoulder)로 돌려 얼굴을 가린 채 충격만 보여 주고, 직후 깨끗한 얼굴 클로즈업으로 하드 컷해 타격감과 작화를 동시에 살린다.",
+          "p": "Over-the-shoulder past the defender as the blow lands, hiding their face during impact; hard cut immediately to a clean close-up of their face.",
+          "s": "@callsheetlab",
+          "scope": "kling45",
+          "verified": "practitioner",
+          "when": "팔꿈치·주먹·발차기 등 안면 근처 강타가 있는 컷에서 정면 얼굴이 반복적으로 뭉개질 때.",
+          "caveat": "480p 드래프트는 원거리 작은 얼굴 자체에 픽셀이 부족해 OTS로 바꿔도 광각에서 뭉개질 수 있다 — 얼굴을 크게 잡거나 클로즈업으로 분리한다.",
+          "mergedFrom": []
         }
       ]
     },
@@ -1031,8 +1043,8 @@
         "anim:isolate:shot-list",
         "anim:isolate:handedness"
       ],
-      "ruleCount": 9,
-      "phraseCount": 8,
+      "ruleCount": 10,
+      "phraseCount": 9,
       "rules": [
         {
           "key": "anim:isolate:shot-list",
@@ -1163,6 +1175,18 @@
           "mergedFrom": [
             "anim:isolate:12"
           ]
+        },
+        {
+          "key": "anim:isolate:collar-crop",
+          "t": "전신 시트 작은 머리: 지우기 금지 → 목깃(collar)에서 자르기 + 단색 회색 배경",
+          "d": "캐릭터 시트에 큰 얼굴 1장과 전신 뷰를 같이 넣을 때, 전신의 작은 얼굴을 지워서 빈칸을 남기면 모델이 검은 낙서나 새 머리를 그려 넣는다. 전신을 목깃(collar)에서 깔끔하게 잘라 단색 회색 배경에 두고, 프롬프트에 \"The large face pictures are the only faces to use, near or far.\"를 명시한다.",
+          "p": "The large face pictures are the only faces to use, near or far. Bodies cropped cleanly at the collar on plain gray.",
+          "s": "@callsheetlab · @shion_movie_creator",
+          "scope": "kling45",
+          "verified": "practitioner",
+          "when": "멀티뷰/합본 캐릭터 시트를 첫 프레임이나 레퍼런스로 넣을 때. 와이드 샷에서 작은 전신 얼굴을 복제해 매 컷 얼굴이 바뀌는 경우.",
+          "caveat": "얼굴을 지우고 배경을 비워 두면(빈 갭) @callsheetlab 테스트에서 2회 연속 검은 낙서와 새 머리가 생성됐다. 반드시 목깃 아래에서 물리적으로 크롭해야 한다.",
+          "mergedFrom": []
         }
       ]
     },
