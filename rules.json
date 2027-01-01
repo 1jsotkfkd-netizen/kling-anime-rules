@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
-  "version": "2027-01-01",
-  "revision": 16,
-  "revisionLabel": "v2.14 · 2027-01-01 23:09 1080p 재생성 타이밍 이동 주의 보강",
-  "updatedAt": "2027-01-01",
-  "round": 49,
+  "version": "2027-01-02",
+  "revision": 17,
+  "revisionLabel": "v2.15 · 2027-01-02 03:09 비행 25f→5f 프레임 컷·무음/음성 분리 검수 보강",
+  "updatedAt": "2027-01-02",
+  "round": 50,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -1270,9 +1270,9 @@
         {
           "key": "anim:post:symptom-fix",
           "t": "증상별 즉시 처방 사전 (디버깅 3 + 튜닝 4)",
-          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30). / [카메라 실패 4신호] 추적→오빗 전환 시 ①Track loss(머리·발 잘림) ②Position jump(±0.2s 배경 전체 점프) ③Fake orbit(시차 없이 어깨만 회전) ④Sudden zoom(0.2s 내 높이 20%↑ 급변)으로 분리 진단. 순수 트래킹(A)이 멀쩡하고 오빗(B)만 깨지면 각속도·진입 구간만 축소(icover 2026-12-31). / [전투 둔함·Re-edit] 전체 배속 전 데드 프레임·중복 홀드부터 절단. 와이드샷 1.25× 보정 시 광학 흐름 보간(optical-flow) OFF + 홀드 프레임 드롭(칼·소매·리본 고스팅 방지). 구도/인물이 이미 맞은 480p는 Kling 4.5 Re-edit으로 첫 프레임 고정 후 모션 텍스트만 교체(HS L/dev.to 2026-12-31).",
+          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30). / [카메라 실패 4신호] 추적→오빗 전환 시 ①Track loss(머리·발 잘림) ②Position jump(±0.2s 배경 전체 점프) ③Fake orbit(시차 없이 어깨만 회전) ④Sudden zoom(0.2s 내 높이 20%↑ 급변)으로 분리 진단. 순수 트래킹(A)이 멀쩡하고 오빗(B)만 깨지면 각속도·진입 구간만 축소(icover 2026-12-31). / [전투 둔함·Re-edit] 전체 배속 전 데드 프레임·중복 홀드부터 절단. 와이드샷 1.25× 보정 시 광학 흐름 보간(optical-flow) OFF + 홀드 프레임 드롭(칼·소매·리본 고스팅 방지). 구도/인물이 이미 맞은 480p는 Kling 4.5 Re-edit으로 첫 프레임 고정 후 모션 텍스트만 교체(HS L/dev.to 2026-12-31). / [고속 돌진 느림 → 프레임 컷] 재생성·배속 전에 `ffmpeg -i clip.mp4 -fps_mode passthrough frame_%04d.jpg`로 프레임을 확인. Kling 4.5가 비행 25f로 늘려 그렸다면 5f만 남기고 나머지를 자른 뒤(배속 없이) 별도로 그린 임팩트 프레임 2장(흑백·골드 등)을 삽입 → 정지 → 최대 크기로 시작하는 충격파(~25f 감쇠)(GENKIRA/higgsfield 2027-01-02). 검수는 ① 무음 영상 패스(무기 이탈·공간 관계 확인) ② 화면 없는 음성 패스(호흡·타이밍 확인)로 분리(@responsivetiger_star 2027-01-02).",
           "p": "lighting unchanged\nToo floaty: firmer stops, grounded stance, clearer weight shifts\nToo broad: reduce anticipation, remove overshoot, restrained acting\nToo stiff: head lead, torso follow-through, softer hand finish, slight settling\nToo busy: 1 primary action + 1 secondary facial change",
-          "s": "hiapi.ai · veo3ai.io · sakuga-overdrive · icover · HS L",
+          "s": "hiapi.ai · veo3ai.io · sakuga-overdrive · icover · HS L · GENKIRA · @responsivetiger_star",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "드래프트를 본 직후, 한 가지 증상만 고칠 때. 여러 줄을 한꺼번에 더하면 서로 상쇄된다.",
