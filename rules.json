@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 7,
-  "revisionLabel": "v2.5 · 2027-01-01 07:09 임팩트 색충돌·밀도 기준·증상 처방 보강",
-  "updatedAt": "2027-01-01",
-  "round": 40,
+  "revision": 8,
+  "revisionLabel": "v2.6 · 2027-01-01 10:09 2026-12-31 전투 포스트모템 보강",
+  "updatedAt": "2027-01-01T10:09:00+09:00",
+  "round": 41,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -284,7 +284,7 @@
         {
           "key": "anim:contact:physics-env",
           "t": "물리 인과 일치 + 환경 반동·매개체 반응",
-          "d": "\"무릎 꿇고 뒤로 넘어짐\" 같은 무게중심 모순 대신 \"발이 앞으로 미끄러지며 등이 바닥에 꽂힌다\". 주변 반동(차가 서스펜션 위로 흔들리고, 충돌 지점마다 금속이 찌그러지고, 부츠가 미끄러졌다가 접지)과 환경 반응 범위(바깥은 폭우여도 실내 바닥은 대체로 마르고, 먼지는 무언가 부딪힐 때만)를 함께 적는다. 힘과 열기는 빛 효과 대신 빗줄기 반응으로 물리화한다(빗방울이 증기로 끓고, 충격파가 빗줄기에 마른 구멍을 뚫는다). \"강함\" 대신 물성의 대립(가볍고 단단해 깨지는 금빛 패널 vs 무겁고 감기며 내리꽂히는 물, 만나면 증기)을 쓰고, 넓은 소매가 얼굴을 덮지 않게 never blocking her face를 붙인다.",
+          "d": "\"무릎 꿇고 뒤로 넘어짐\" 같은 무게중심 모순 대신 \"발이 앞으로 미끄러지며 등이 바닥에 꽂힌다\". 주변 반동(차가 서스펜션 위로 흔들리고, 충돌 지점마다 금속이 찌그러지고, 부츠가 미끄러졌다가 접지)과 환경 반응 범위(바깥은 폭우여도 실내 바닥은 대체로 마르고, 먼지는 무언가 부딪힐 때만)를 함께 적는다. 힘과 열기는 빛 효과 대신 빗줄기 반응으로 물리화한다(빗방울이 증기로 끓고, 충격파가 빗줄기에 마른 구멍을 뚫는다). \"강함\" 대신 물성의 대립(가볍고 단단해 깨지는 금빛 패널 vs 무겁고 감기며 내리꽂히는 물, 만나면 증기)을 쓰고, 넓은 소매가 얼굴을 덮지 않게 never blocking her face를 붙인다. 배경 요소 하나에 물리 역할 3가지를 부여해 무음에서도 힘의 전환이 읽히게 설계한다(예: 비 → 달릴 때 뒤로 튀는 물보라 / 직전 정지에 공중 정지 빗방울 / 타격 순간 뒤로 솟구치는 물벽, @craftsmanbuffalo2223).",
           "p": "The car rocks on its suspension, metal dents at the point of impact, boots skid before finding grip. Heavy rain outside, a mostly dry floor inside, dust only when something hits. raindrops flash-boil into hissing white steam on contact; radial shockwave domes punch hollow dry pockets through the falling rain curtain; never blocking her face",
           "s": "@xmrabba · filatov.design · @junoaven · @higgsfield.studio",
           "scope": "universal-2d",
@@ -624,7 +624,7 @@
           "scope": "kling45",
           "verified": "practitioner",
           "when": "빠른 타격·대시·손 스냅·그림자 등장 컷.",
-          "caveat": "스미어를 쓰면서 no distortion 같은 넓은 부정어를 넣지 않는다(→ sakuga:exaggeration-scope). 선명한 의도 스미어는 복구하지 않는다(post:repaint).",
+          "caveat": "스미어를 쓰면서 no distortion 같은 넓은 부정어를 넣지 않는다(→ sakuga:exaggeration-scope). 선명한 의도 스미어는 복구하지 않는다(post:repaint). 팔·다리 자체를 '붓터치로 늘여라'라고 쓰면 10프레임 이상 리본처럼 뭉개질 수 있다(2026-12-31 44초 실측 @craftsmanbuffalo2223). 관절(무릎·발목)은 읽히게 두고 뒤따르는 물보라·잔상만 늘인다: Keep the knee and ankle readable throughout the stride; stretch the spray behind the boot into a streak.",
           "mergedFrom": [
             "anim:sakuga:11",
             "anim:sakuga:21"
@@ -747,7 +747,7 @@
           "scope": "kling45",
           "verified": "practitioner",
           "when": "45초 시퀀스의 컷 길이와 컷 위치를 정할 때.",
-          "caveat": "두 컷 포인트 규칙은 서로 배타적이다 — 액션 임팩트 컷은 접촉 순간에, 대화·리액션 컷은 제스처 중간에.",
+          "caveat": "두 컷 포인트 규칙은 서로 배타적이다 — 액션 임팩트 컷은 접촉 순간에, 대화·리액션 컷은 제스처 중간에. 전투 컷 수를 안 묶으면 Kling 4.5가 평균 0.7초마다 자동 컷할 수 있다 — @dogukanbuilds 실측에서 \"Long connected shots with few cuts.\" 한 줄로 59컷→22컷 감소(varg 정리).",
           "mergedFrom": [
             "anim:sakuga:15",
             "anim:sakuga:19",
@@ -1102,7 +1102,7 @@
           "scope": "kling45",
           "verified": "practitioner",
           "when": "크기가 다른 둘의 대결, 샷 종료 포즈를 못 박을 때, 글로벌 STYLE 블록을 쓸 때.",
-          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인.",
+          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측).",
           "mergedFrom": [
             "anim:isolate:6"
           ]
@@ -1270,7 +1270,7 @@
         {
           "key": "anim:post:symptom-fix",
           "t": "증상별 즉시 처방 사전 (디버깅 3 + 튜닝 4)",
-          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할).",
+          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30).",
           "p": "lighting unchanged\nToo floaty: firmer stops, grounded stance, clearer weight shifts\nToo broad: reduce anticipation, remove overshoot, restrained acting\nToo stiff: head lead, torso follow-through, softer hand finish, slight settling\nToo busy: 1 primary action + 1 secondary facial change",
           "s": "hiapi.ai · veo3ai.io · sakuga-overdrive",
           "scope": "kling45",
