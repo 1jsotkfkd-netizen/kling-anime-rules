@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 12,
-  "revisionLabel": "v2.10 · 2027-01-01 16:09 참고 시트 패널 한계·임팩트 1초 지연 실측 보강",
-  "updatedAt": "2027-01-01T16:09:00+09:00",
-  "round": 45,
+  "revision": 13,
+  "revisionLabel": "v2.11 · 2027-01-01 18:09 이종 재질 브릿지 분할·1.25배속 광학흐름 OFF 보강",
+  "updatedAt": "2027-01-01",
+  "round": 46,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -1098,11 +1098,11 @@
           "t": "종료 상태 선언 & 와이드 크기 앵커 & STYLE 오염 차단",
           "d": "샷 끝에 누가 균형을 잃었는지(end state)를 적는다. \"Normal human size\"는 거인화를 못 막으므로 doorway taller than his kneeling figure + whole body visible, both feet on the ground처럼 비교 대상으로 크기를 고정한다. 전역 STYLE 블록엔 부적·번개 같은 소품·이펙트 명칭을 넣지 말고 렌더링 질감만 적어, 나오면 안 되는 컷에 새는 것을 막는다. 실측 주의(dev.to/mihai_leanzero): 'confident ink lines' + 'hard shadows'를 스타일 블록에 넣으면 미국 코믹스 화풍으로 쏠린다. 중간에 벗는 모자·망토 같은 가변 소품은 공유 스타일 블록에서 빼고, 씬에서 'no cap' 같은 부정어 대신 'bare-headed, loose hair' 같은 긍정 상태로 덮어쓴다.",
           "p": "whole body visible, both feet on the ground; doorway taller than his kneeling figure",
-          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI",
+          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI · HS L",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "크기가 다른 둘의 대결, 샷 종료 포즈를 못 박을 때, 글로벌 STYLE 블록을 쓸 때.",
-          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31).",
+          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31). [이종 재질 변형 브릿지] 서로 다른 재질(예: 도자기→자수)을 Start+End로 직결하면 탁한 금속성 3D 덩어리로 뭉개짐 → 대상 없는 중립 브릿지 이미지(예: 바늘·실)를 가운데 두고 5초×2클립으로 분할(HS L/dev.to 2026-12-31).",
           "mergedFrom": [
             "anim:isolate:6"
           ]
@@ -1270,9 +1270,9 @@
         {
           "key": "anim:post:symptom-fix",
           "t": "증상별 즉시 처방 사전 (디버깅 3 + 튜닝 4)",
-          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30). / [카메라 실패 4신호] 추적→오빗 전환 시 ①Track loss(머리·발 잘림) ②Position jump(±0.2s 배경 전체 점프) ③Fake orbit(시차 없이 어깨만 회전) ④Sudden zoom(0.2s 내 높이 20%↑ 급변)으로 분리 진단. 순수 트래킹(A)이 멀쩡하고 오빗(B)만 깨지면 각속도·진입 구간만 축소(icover 2026-12-31).",
+          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30). / [카메라 실패 4신호] 추적→오빗 전환 시 ①Track loss(머리·발 잘림) ②Position jump(±0.2s 배경 전체 점프) ③Fake orbit(시차 없이 어깨만 회전) ④Sudden zoom(0.2s 내 높이 20%↑ 급변)으로 분리 진단. 순수 트래킹(A)이 멀쩡하고 오빗(B)만 깨지면 각속도·진입 구간만 축소(icover 2026-12-31). / [전투 둔함·Re-edit] 전체 배속 전 데드 프레임·중복 홀드부터 절단. 와이드샷 1.25× 보정 시 광학 흐름 보간(optical-flow) OFF + 홀드 프레임 드롭(칼·소매·리본 고스팅 방지). 구도/인물이 이미 맞은 480p는 Kling 4.5 Re-edit으로 첫 프레임 고정 후 모션 텍스트만 교체(HS L/dev.to 2026-12-31).",
           "p": "lighting unchanged\nToo floaty: firmer stops, grounded stance, clearer weight shifts\nToo broad: reduce anticipation, remove overshoot, restrained acting\nToo stiff: head lead, torso follow-through, softer hand finish, slight settling\nToo busy: 1 primary action + 1 secondary facial change",
-          "s": "hiapi.ai · veo3ai.io · sakuga-overdrive · icover",
+          "s": "hiapi.ai · veo3ai.io · sakuga-overdrive · icover · HS L",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "드래프트를 본 직후, 한 가지 증상만 고칠 때. 여러 줄을 한꺼번에 더하면 서로 상쇄된다.",
