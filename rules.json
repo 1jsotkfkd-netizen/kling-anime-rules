@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 8,
-  "revisionLabel": "v2.6 · 2027-01-01 10:09 2026-12-31 전투 포스트모템 보강",
-  "updatedAt": "2027-01-01T10:09:00+09:00",
-  "round": 41,
+  "revision": 9,
+  "revisionLabel": "v2.7 · 2027-01-01 11:09 깊이맵 모션 이식 파이프라인 보강",
+  "updatedAt": "2027-01-01T11:09:00+09:00",
+  "round": 42,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -1371,12 +1371,12 @@
         {
           "key": "anim:post:model-dispatch",
           "t": "모델 분업 지도 — Kling 4.5 / Higgsfield Anime Studio / Seedance 2.6 / MAGI 2.5",
-          "d": "제작자 비교 보고(공식 벤치마크 아님). Kling 4.5 Preview: 거친 잉크·해칭 질감, 많은 모션, 역동적 카메라, 대본 끝 비트 완주에 강하지만 초고속 전투에서 얼굴·의상이 흐려지는 약점이 반복 보고되고 NSFW·9그리드 파생 저작권 체크 오탐 보고가 는다. Higgsfield Anime Studio(동일 프롬프트·레퍼런스 3장·15s·1080p 비교): 스미어 없는 예리한 타격, 표정 풍부한 큰 얼굴 클로즈업, 원화를 길게 홀드하는 수작화 리듬. Seedance 2.6: 고속 얼굴·미세 표정 유지 우세(저작권 거절 주의). MAGI 2.5: 역동 카메라·폭발·애니 임팩트 프레임. → 역동 카메라·대본 완주 컷은 Kling 4.5, 얼굴 클로즈업·깔끔한 타격 홀드 컷은 Anime Studio, 고속 얼굴 유지 컷은 Seedance 2.6으로 컷 성격별 분업하고 중요 컷은 단컷·소수 프레임 백업을 둔다. 공식 스펙 확인: Kling 4.5 Preview는 Omni Reference·중간 키프레임·영상 편집을 미지원한다(Text / First Frame / First & Last Frames만 지원). 다중 참조·중간 키프레임·기존 영상 편집이 필요하면 Kling 4.0을 쓴다(kling.ai / filmdaft.com). 추가 실측(2027-01-01 새벽 @0xSoulAI): MAGI-2(Sand.ai)는 5초 근접 공방 얼굴/2D 임팩트 유지·Blender 27s 프리비즈 컷 타이밍(±0.08s)에 강점이나 전체 질감이 부드럽고 작은 소품 누락 보고가 있음. Muse Video 2(Meta)는 Kling 4.5 NSFW 오탐 프롬프트 통과·오디오 유지 립싱크에 강하나 프롬프트 10,000자 상한이 있고 10초 초과 연결 시 얼굴 표류 주의.",
-          "s": "@eto_andrii · @0xSoulAI · @wavespeed_ai · kling.ai",
+          "d": "제작자 비교 보고(공식 벤치마크 아님). Kling 4.5 Preview: 거친 잉크·해칭 질감, 많은 모션, 역동적 카메라, 대본 끝 비트 완주에 강하지만 초고속 전투에서 얼굴·의상이 흐려지는 약점이 반복 보고되고 NSFW·9그리드 파생 저작권 체크 오탐 보고가 는다. Higgsfield Anime Studio(동일 프롬프트·레퍼런스 3장·15s·1080p 비교): 스미어 없는 예리한 타격, 표정 풍부한 큰 얼굴 클로즈업, 원화를 길게 홀드하는 수작화 리듬. Seedance 2.6: 고속 얼굴·미세 표정 유지 우세(저작권 거절 주의). MAGI 2.5: 역동 카메라·폭발·애니 임팩트 프레임. → 역동 카메라·대본 완주 컷은 Kling 4.5, 얼굴 클로즈업·깔끔한 타격 홀드 컷은 Anime Studio, 고속 얼굴 유지 컷은 Seedance 2.6으로 컷 성격별 분업하고 중요 컷은 단컷·소수 프레임 백업을 둔다. 공식 스펙 확인: Kling 4.5 Preview는 Omni Reference·중간 키프레임·영상 편집을 미지원한다(Text / First Frame / First & Last Frames만 지원). 다중 참조·중간 키프레임·기존 영상 편집이 필요하면 Kling 4.0을 쓴다(kling.ai / filmdaft.com). 추가 실측(2027-01-01 새벽 @0xSoulAI): MAGI-2(Sand.ai)는 5초 근접 공방 얼굴/2D 임팩트 유지·Blender 27s 프리비즈 컷 타이밍(±0.08s)에 강점이나 전체 질감이 부드럽고 작은 소품 누락 보고가 있음. Muse Video 2(Meta)는 Kling 4.5 NSFW 오탐 프롬프트 통과·오디오 유지 립싱크에 강하나 프롬프트 10,000자 상한이 있고 10초 초과 연결 시 얼굴 표류 주의. [고급 분리: 깊이맵 모션 이식] 격한 원테이크 전투에서 Kling 4.5는 액션·스케일이 최강이지만 얼굴이 튈 때 — Kling 4.5 480p로 안무·카메라만 뽑아 Depth Anything V2(무료, 밝기 플리커 평탄화)로 깊이맵 변환 → 얼굴·의상 시트와 함께 MAGI 2.5(1080p, Seedance 2.6 대비 1/6 비용)나 Seedance 2.6에 이식(@kimcheeverse, 2027-01-01). 컬러 영상 직통은 원 얼굴까지 복사하고, 흑백 블러는 회색 화면·흐린 얼굴로 망가진다.",
+          "s": "@eto_andrii · @0xSoulAI · @wavespeed_ai · kling.ai · @kimcheeverse",
           "scope": "multi-model",
           "verified": "anecdote",
           "when": "한 컷이 Kling 4.5에서 계속 실패하거나 얼굴 붕괴가 반복될 때 다른 모델로 분업.",
-          "caveat": "1회성 비교·보고를 모은 것 — 순위가 아니라 '컷 성격별 분업' 지침으로만 쓴다. Kling 4.5는 첫 프레임 1장(또는 첫+끝)만 입력하므로, 레퍼런스 3장 비교는 래퍼(Higgsfield) 기준이다.",
+          "caveat": "1회성 비교·보고를 모은 것 — 순위가 아니라 '컷 성격별 분업' 지침으로만 쓴다. Kling 4.5는 첫 프레임 1장(또는 첫+끝)만 입력하므로, 레퍼런스 3장 비교는 래퍼(Higgsfield) 기준이다. 깊이맵 모션 이식은 실사 테스트 기준(2D 셀 애니 적용 시 화풍 유지·5초 클로즈업 선테스트 필수). 긴 머리가 후드처럼 보일 수 있어 모양 명시 필요, 불·스파크·발광은 깊이맵에 안 잡히므로 텍스트로 기재.",
           "mergedFrom": [
             "anim:post:15",
             "anim:post:17",
