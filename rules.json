@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 10,
-  "revisionLabel": "v2.8 · 2027-01-01 13:09 2인 대화 립싱크 2패스 검수 보강",
-  "updatedAt": "2027-01-01T13:09:00+09:00",
-  "round": 43,
+  "revision": 11,
+  "revisionLabel": "v2.9 · 2027-01-01 15:09 카메라 4신호 진단·축/속도/고정 규칙 보강",
+  "updatedAt": "2027-01-01T15:09:00+09:00",
+  "round": 44,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -679,9 +679,9 @@
         {
           "key": "anim:sakuga:camera-budget",
           "t": "카메라 무브 예산 — 1클립 1축·오빗 90°·4~8초·이유 1개 (전투 3원칙)",
-          "d": "1클립 = 1카메라 축(돌리인·패닝·트래킹 중 1개, 오빗+급줌 동시 금지). 오빗은 360° 대신 90° 쿼터가 상한이고 카메라 무브 하나당 4~8초를 배정한다. 카메라는 멋 부리기가 아니라 캐릭터 행동에 끌려가는 이유를 1개만 붙인다(rises when she jumps, whips half a beat late when she turns). 전투 카메라 3원칙 중 샷마다 하나를 고른다: GO WITH THE MOTION(칼날·몸과 동행) / COUNTER THE MOVEMENT(돌진에 역행 — 체감 속도 2배) / CAMERA ON FLOOR(힘의 순간 바닥 로우앵글).",
+          "d": "1클립 = 1카메라 축(돌리인·패닝·트래킹 중 1개, 오빗+급줌 동시 금지). 오빗은 360° 대신 90° 쿼터가 상한이고 카메라 무브 하나당 4~8초를 배정한다. 카메라는 멋 부리기가 아니라 캐릭터 행동에 끌려가는 이유를 1개만 붙인다(rises when she jumps, whips half a beat late when she turns). 전투 카메라 3원칙 중 샷마다 하나를 고른다: GO WITH THE MOTION(칼날·몸과 동행) / COUNTER THE MOVEMENT(돌진에 역행 — 체감 속도 2배) / CAMERA ON FLOOR(힘의 순간 바닥 로우앵글). [카메라 3요소] dynamic·cinematic·handheld 같은 모호어 대신 ①축(직진/측면/회전) ②속도(일정/완만) ③고정 항목(크기·초점·중앙 유지)으로 적는다(예: push-in은 '40%→70% 확대, 측면 드리프트 없음', handheld는 '2° 미만 수직 미세 떨림')(hiapi 2027-01-01).",
           "p": "One camera move per block: rises when she jumps, whips half a beat late when she turns. a low three-quarter angle, so the silhouette stays readable. GO WITH THE MOTION: camera travels with the blade. COUNTER THE MOVEMENT: camera moves against the attacker. CAMERA ON FLOOR: lens on ground looking up.",
-          "s": "yiha.ai · klingv4.com · dramacanva.com · @aibymashadi · sakuga-overdrive",
+          "s": "yiha.ai · klingv4.com · dramacanva.com · @aibymashadi · sakuga-overdrive · hiapi",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "클립·블록마다 카메라 무브를 정할 때. 정적·대화 씬에선 무브 자체를 넣지 않는다(sakuga:quiet-camera).",
@@ -1270,9 +1270,9 @@
         {
           "key": "anim:post:symptom-fix",
           "t": "증상별 즉시 처방 사전 (디버깅 3 + 튜닝 4)",
-          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30).",
+          "d": "결과를 보고 증상에 맞는 한 줄만 더한다. 동작 정지 → 공간 이동 동사 + 끝난 자세 / 카메라 떨림 → 1샷 1무빙·1방향·1끝위치 / 밝기 출렁(플리커) → lighting unchanged. 부유(too floaty) → firmer stops, grounded stance, clearer weight shifts / 과장(too broad) → reduce anticipation, remove overshoot, restrained acting / 경직(too stiff) → head lead, torso follow-through, softer hand finish, slight settling / 산만(too busy) → 1 primary action + 1 secondary facial change (같은 비중의 동작 2개 금지). 카메라만 흔들리고 몸 원근이 안 살아남 → 여분 카메라 무브 빼고 신체 부위 화면 비율(%)·원근 수축 직접 지정 / 멀티샷이 안 끊기고 긴 한 컷으로 뭉개짐 → 매 샷 샷 사이즈·각도 변경 + 행 끝 Hard cut.(그래도 안 끊기면 동작 완료 시점에서 2~3클립 분할). 고속 액션 몸 뭉개짐 → \"no smear frames\"는 효과 없음; 반속도로 생성 후 편집기에서 2배속 처리하거나 임팩트 프레임을 명시(varg/clawhub 2026-12-30). / [카메라 실패 4신호] 추적→오빗 전환 시 ①Track loss(머리·발 잘림) ②Position jump(±0.2s 배경 전체 점프) ③Fake orbit(시차 없이 어깨만 회전) ④Sudden zoom(0.2s 내 높이 20%↑ 급변)으로 분리 진단. 순수 트래킹(A)이 멀쩡하고 오빗(B)만 깨지면 각속도·진입 구간만 축소(icover 2026-12-31).",
           "p": "lighting unchanged\nToo floaty: firmer stops, grounded stance, clearer weight shifts\nToo broad: reduce anticipation, remove overshoot, restrained acting\nToo stiff: head lead, torso follow-through, softer hand finish, slight settling\nToo busy: 1 primary action + 1 secondary facial change",
-          "s": "hiapi.ai · veo3ai.io · sakuga-overdrive",
+          "s": "hiapi.ai · veo3ai.io · sakuga-overdrive · icover",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "드래프트를 본 직후, 한 가지 증상만 고칠 때. 여러 줄을 한꺼번에 더하면 서로 상쇄된다.",
