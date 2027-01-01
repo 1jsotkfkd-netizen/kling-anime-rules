@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-01",
-  "revision": 11,
-  "revisionLabel": "v2.9 · 2027-01-01 15:09 카메라 4신호 진단·축/속도/고정 규칙 보강",
-  "updatedAt": "2027-01-01T15:09:00+09:00",
-  "round": 44,
+  "revision": 12,
+  "revisionLabel": "v2.10 · 2027-01-01 16:09 참고 시트 패널 한계·임팩트 1초 지연 실측 보강",
+  "updatedAt": "2027-01-01T16:09:00+09:00",
+  "round": 45,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -239,11 +239,11 @@
           "t": "히트스톱·임팩트 예산 (45초에 3곳)",
           "d": "정지+흑백 임팩트는 초반·중반·클라이맥스 3곳만. 나머지 타격은 멈추지 않고 흘려보낸다. 마지막 타격 직전은 완전 무음 정지로 끊고, 클라이맥스에는 단발 대신 4단계 컬러 반전 임팩트 시퀀스(붉은 배경 검은 실루엣 → 보라 윤곽 흰 네거티브 → 짙은 보라·붉은 균열 → 고대비 중앙 충돌)를 쓸 수 있다. 이 4연속 시퀀스 전체가 3곳 중 1곳으로 센다.",
           "p": "Only three hit-stops in 45 seconds (early, middle, climax); all other hits flow on without freezing. Full silence right before the final blow. 0.3s negative-film dead-silence freeze frame, then the explosion. Four brief anime impact frames: black silhouettes against a red burst, white negative frame with sharp violet contours, deep violet screen with black silhouettes and red cracks, then a high-contrast central collision frame.",
-          "s": "@cosmicwizard · @nanyuan0412 · @danielojan · sakuga-overdrive",
+          "s": "@cosmicwizard · @nanyuan0412 · @danielojan · sakuga-overdrive · DeepWhiteAI",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "45초 전투 전체의 임팩트 배분을 설계할 때.",
-          "caveat": "생성 결과에 임팩트가 더 생기면 편집에서 잘라 예산을 맞춘다. 임팩트 프레임 길이 수치는 post:impact-edit 참고. 4연속 반전은 한 호흡(0.2초 안팎)에 끝내야 오류처럼 보이지 않는다. 색 제한 규칙(예: 붉은색은 소면적 포인트)이 있으면 단색 임팩트 프레임에도 그 제한색을 전면으로 쓰지 않는다 — 색감 잠금과 충돌하면 중립 흑백·잉크 네거티브로 대체.",
+          "caveat": "생성 결과에 임팩트가 더 생기면 편집에서 잘라 예산을 맞춘다. 임팩트 프레임 길이 수치는 post:impact-edit 참고. 4연속 반전은 한 호흡(0.2초 안팎)에 끝내야 오류처럼 보이지 않는다. 색 제한 규칙(예: 붉은색은 소면적 포인트)이 있으면 단색 임팩트 프레임에도 그 제한색을 전면으로 쓰지 않는다 — 색감 잠금과 충돌하면 중립 흑백·잉크 네거티브로 대체. [실측 주의] 프롬프트에 임팩트 프레임 정밀 시각을 고정하면 모델이 정지를 거의 1초까지 과잉 연장하는 경우가 있다. 정밀 타이밍이 중요하면 프롬프트로 강제하는 대신 후반 편집에서 3프레임(≈0.1s)을 직접 삽입하는 편이 안정적이다(DeepWhiteAI 2026-12-31).",
           "mergedFrom": [
             "anim:contact:7",
             "anim:sakuga:1",
@@ -1098,11 +1098,11 @@
           "t": "종료 상태 선언 & 와이드 크기 앵커 & STYLE 오염 차단",
           "d": "샷 끝에 누가 균형을 잃었는지(end state)를 적는다. \"Normal human size\"는 거인화를 못 막으므로 doorway taller than his kneeling figure + whole body visible, both feet on the ground처럼 비교 대상으로 크기를 고정한다. 전역 STYLE 블록엔 부적·번개 같은 소품·이펙트 명칭을 넣지 말고 렌더링 질감만 적어, 나오면 안 되는 컷에 새는 것을 막는다. 실측 주의(dev.to/mihai_leanzero): 'confident ink lines' + 'hard shadows'를 스타일 블록에 넣으면 미국 코믹스 화풍으로 쏠린다. 중간에 벗는 모자·망토 같은 가변 소품은 공유 스타일 블록에서 빼고, 씬에서 'no cap' 같은 부정어 대신 'bare-headed, loose hair' 같은 긍정 상태로 덮어쓴다.",
           "p": "whole body visible, both feet on the ground; doorway taller than his kneeling figure",
-          "s": "@crowey · dev.to/mihai_leanzero",
+          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "크기가 다른 둘의 대결, 샷 종료 포즈를 못 박을 때, 글로벌 STYLE 블록을 쓸 때.",
-          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측).",
+          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31).",
           "mergedFrom": [
             "anim:isolate:6"
           ]
