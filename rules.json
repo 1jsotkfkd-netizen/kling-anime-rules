@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-02",
-  "revision": 18,
-  "revisionLabel": "v2.16 · 2027-01-02 04:09 손·소품 파지 3원칙·낙하 가속 리타이밍 공식 보강",
+  "revision": 19,
+  "revisionLabel": "v2.17 · 2027-01-02 10:09 다수전 대기 금지·거인 파지 크기 기준 스틸·중간 컷 대신 샷 내부 배속 보강",
   "updatedAt": "2027-01-02",
-  "round": 51,
+  "round": 52,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -268,13 +268,13 @@
         {
           "key": "anim:contact:exchange",
           "t": "교환 리듬 — 겹침·순차 서술·drops limp·제약 규칙",
-          "d": "화면에서는 한 명이 치고 한 명이 기다리는 번갈아 치기 리듬을 없애고 공격과 반격이 끊김 없이 겹치게 한다. 단, 프롬프트 서술에서는 공격과 대응을 한 문장에 뭉치지 말고 순서대로 적는다(한 번에 한 정보). 피격 직후 한 박자 완전 힘 풀림(drops limp) 후 즉각 반동 복귀, 고속 연타는 2초에 6~8회로 판독 가능하게 지정한다. 전투에 물리적 제약 규칙(소리 나면 둘 다 정지, 떨어지는 물컵 받기)을 걸면 단조로운 난타 대신 긴장·완급이 생긴다.",
-          "p": "Broken rhythm — nobody politely waiting for the other to finish. drops limp for one beat, then snaps back moving; chains of six to eight strikes inside two seconds, every one readable. attack and answer happen sequentially",
-          "s": "@slowjow · @tudormorari · @crowey",
+          "d": "화면에서는 한 명이 치고 한 명이 기다리는 번갈아 치기 리듬을 없애고 공격과 반격이 끊김 없이 겹치게 한다. 다수전(1:N)에서는 맞지 않는 적을 세워 두는 습관이 있으므로 \"Nobody ever stands still, nobody waits, nobody watches\"를 넣고, 타격마다 대상·부위·수단·날아가는 방향을 나열한다(예: 0.5초당 1타, @aobweerapat 2027-01-02). 단, 프롬프트 서술에서는 공격과 대응을 한 문장에 뭉치지 말고 순서대로 적는다(한 번에 한 정보). 피격 직후 한 박자 완전 힘 풀림(drops limp) 후 즉각 반동 복귀, 고속 연타는 2초에 6~8회로 판독 가능하게 지정한다. 전투에 물리적 제약 규칙(소리 나면 둘 다 정지, 떨어지는 물컵 받기)을 걸면 단조로운 난타 대신 긴장·완급이 생긴다.",
+          "p": "Broken rhythm — nobody politely waiting for the other to finish. drops limp for one beat, then snaps back moving; chains of six to eight strikes inside two seconds, every one readable. attack and answer happen sequentially. Nobody ever stands still, nobody waits, nobody watches: while one flies away the next is already swinging.",
+          "s": "@slowjow · @tudormorari · @crowey · @aobweerapat",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "둘 이상의 공방을 한 컷에 담을 때.",
-          "caveat": "「순차 서술」은 프롬프트 문장 순서, 「겹침」은 화면 리듬 — 둘을 섞어 \"서로 기다리게\" 쓰지 말 것.",
+          "caveat": "「순차 서술」은 프롬프트 문장 순서, 「겹침」은 화면 리듬 — 둘을 섞어 \"서로 기다리게\" 쓰지 말 것. 편집 시 느린 구간을 샷 중간에서 잘라내면 프레임 스킵처럼 튀므로(@aobweerapat: 6곳 중간 컷 실패) 샷 내부 배속으로 당긴다(단, 타격 직전 정지 대기만 덜어내는 것은 예외).",
           "mergedFrom": [
             "anim:contact:9",
             "anim:contact:18",
@@ -1098,11 +1098,11 @@
           "t": "종료 상태 선언 & 와이드 크기 앵커 & STYLE 오염 차단",
           "d": "샷 끝에 누가 균형을 잃었는지(end state)를 적는다. \"Normal human size\"는 거인화를 못 막으므로 doorway taller than his kneeling figure + whole body visible, both feet on the ground처럼 비교 대상으로 크기를 고정한다. 전역 STYLE 블록엔 부적·번개 같은 소품·이펙트 명칭을 넣지 말고 렌더링 질감만 적어, 나오면 안 되는 컷에 새는 것을 막는다. 실측 주의(dev.to/mihai_leanzero): 'confident ink lines' + 'hard shadows'를 스타일 블록에 넣으면 미국 코믹스 화풍으로 쏠린다. 중간에 벗는 모자·망토 같은 가변 소품은 공유 스타일 블록에서 빼고, 씬에서 'no cap' 같은 부정어 대신 'bare-headed, loose hair' 같은 긍정 상태로 덮어쓴다.",
           "p": "whole body visible, both feet on the ground; doorway taller than his kneeling figure",
-          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI · HS L",
+          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI · HS L · @aobweerapat",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "크기가 다른 둘의 대결, 샷 종료 포즈를 못 박을 때, 글로벌 STYLE 블록을 쓸 때.",
-          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31). [이종 재질 변형 브릿지] 서로 다른 재질(예: 도자기→자수)을 Start+End로 직결하면 탁한 금속성 3D 덩어리로 뭉개짐 → 대상 없는 중립 브릿지 이미지(예: 바늘·실)를 가운데 두고 5초×2클립으로 분할(HS L/dev.to 2026-12-31).",
+          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [거인·보스 파지 크기 잠금] \"correct proportions\" 텍스트만으로는 손이 자동차만 해진다 — 두 캐릭터 전신과 파지 위치가 맞는 스틸 1장을 레퍼런스로 붙이고 이미지의 역할(키 비율·손 크기·잡는 부위)을 명시한다(@aobweerapat 2027-01-02). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31). [이종 재질 변형 브릿지] 서로 다른 재질(예: 도자기→자수)을 Start+End로 직결하면 탁한 금속성 3D 덩어리로 뭉개짐 → 대상 없는 중립 브릿지 이미지(예: 바늘·실)를 가운데 두고 5초×2클립으로 분할(HS L/dev.to 2026-12-31).",
           "mergedFrom": [
             "anim:isolate:6"
           ]
