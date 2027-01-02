@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-02",
-  "revision": 20,
-  "revisionLabel": "v2.18 · 2027-01-02 13:09 11프레임 시선 선행 타이밍·사라진 요소 유지 선언·신체 부위 크기 기준 보강",
+  "revision": 21,
+  "revisionLabel": "v2.19 · 2027-01-02 14:09 정지 유발 5단어(slow·gently·softly·calm·like) 제거·0.75s Start Board 보강",
   "updatedAt": "2027-01-02",
-  "round": 53,
+  "round": 54,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -209,11 +209,11 @@
           "t": "프롬프트·복잡도 예산 (80/20 + 몸·카메라 2축 + Style Bible 120단어)",
           "d": "달리기·휘두르기까지 다 지시하면 오히려 어색해진다 — 80%는 모델에 맡기고 얼굴 찌그러짐·탄성 반동·거리 변화·타격 정지처럼 20% 전환점만 정밀 지정한다. 몸 동작이 복잡하면 카메라는 단순하게, 카메라가 크게 움직이면 몸은 단순하게. 스타일 설명은 120단어 이하, 그릴 수 있는 말만 쓰고 epic·cinematic은 넣지 않으며 Never는 5줄 이내. 샷당 단어 밀도 참고: 45초에 787단어(샷당 ~21단어)는 포즈가 길게 정지했고, 8초 500~713단어·45초 1,300~2,500단어(샷당 ~42단어)에서 속도가 살았다.",
           "p": "Drawable words only — no \"epic\", no \"cinematic\". A complex body move keeps the camera simple; a big camera move keeps the body simple.",
-          "s": "@nanyuan0412 · @riemann_sloth_1027 · @matinzha",
+          "s": "@nanyuan0412 · @riemann_sloth_1027 · @matinzha · @itzbyzoneb",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "프롬프트 초안을 다듬을 때, 그리고 스타일 블록을 쓸 때.",
-          "caveat": "섬세한 실내 미세표정·울음 연기는 아직 취약하므로 그 컷만 예외적으로 더 구체로 지시한다. 어두운 옷+어두운 배경은 윤곽부터 녹으니 명도 대비를 확보. 단 1,646단어 Precision 모드 테스트는 오히려 느렸다. 공식 문서(kling.ai) 기준 Director Mode는 내장 프롬프트 최적화로 비어 있는 연결을 채우고, Precision Mode는 작성한 프롬프트를 그대로 직접 전달하므로 구조화된 프롬프트가 필수다.",
+          "caveat": "섬세한 실내 미세표정·울음 연기는 아직 취약하므로 그 컷만 예외적으로 더 구체로 지시한다. 어두운 옷+어두운 배경은 윤곽부터 녹으니 명도 대비를 확보. 단 1,646단어 Precision 모드 테스트는 오히려 느렸다. 공식 문서(kling.ai) 기준 Director Mode는 내장 프롬프트 최적화로 비어 있는 연결을 채우고, Precision Mode는 작성한 프롬프트를 그대로 직접 전달하므로 구조화된 프롬프트가 필수다. [정지 유발 5단어·0.75s Start Board·10초 압축 프리뷰(@itzbyzoneb 2027-01-02, 102클립)] 생성 전 `slow`·`gently`·`softly`·`calm`·`like`를 검색해 제거 — 정지 구간 41%→16% 감소. 특히 `like` 비유는 문자 그대로 그릴 수 있음(예: 'a hand like a spider' → 거미 생성). 서 있는 캐릭터 시트 대신 컷별 키 드로잉+전신+얼굴을 검정 배경에 나열한 **Start Board**를 첫 프레임으로 두고, \"The first 0.75 seconds are a still reference board on black. At 0.75 s, hard cut to shot 1. It never comes back.\"로 선언한 뒤 편집에서 앞 0.75초를 잘라낸다. 45초 전체 샷 리스트를 10초(480p)로 압축해 화풍·조명·샷 순서를 싸게 선검수(액션용; 정적인 씬은 과속처럼 보임).",
           "mergedFrom": [
             "anim:contact:5",
             "anim:contact:8",
