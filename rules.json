@@ -1,10 +1,10 @@
 {
   "name": "Kling Anime Rules",
   "version": "2027-01-02",
-  "revision": 19,
-  "revisionLabel": "v2.17 · 2027-01-02 10:09 다수전 대기 금지·거인 파지 크기 기준 스틸·중간 컷 대신 샷 내부 배속 보강",
+  "revision": 20,
+  "revisionLabel": "v2.18 · 2027-01-02 13:09 11프레임 시선 선행 타이밍·사라진 요소 유지 선언·신체 부위 크기 기준 보강",
   "updatedAt": "2027-01-02",
-  "round": 52,
+  "round": 53,
   "section": "§31",
   "audit": {
     "date": "2027-01-01",
@@ -546,11 +546,11 @@
           "t": "시선 선행 → 반응 얼굴 먼저 → 동작",
           "d": "회피·반격 직전, 상대 어깨나 위험 방향으로 시선이 먼저 가는 찰나를 넣는다(대사 없이도 반응이 설득된다 — Kling 공식 블로그도 \"a glance toward an opponent's shoulder can come just before a quick dodge\"로 권장). 펀치 자체보다 피격·상대의 반응 얼굴을 먼저 설계하고 펀치를 두 번째에 둔다.",
           "p": "A glance toward an opponent's shoulder first, then the dodge. Design the reaction face first, the punch second.",
-          "s": "Kling 4.5 공식 블로그 · @staylazyai",
+          "s": "Kling 4.5 공식 블로그 · @staylazyai · @shidenstudios",
           "scope": "kling45",
           "verified": "official",
           "when": "회피·반격 직전 컷, 감정이 실린 타격 컷.",
-          "caveat": "빠른 연타 구간에 매번 시선을 넣으면 동작이 끊긴다 — 첫 교전과 결정타에만.",
+          "caveat": "빠른 연타 구간에 매번 시선을 넣으면 동작이 끊긴다 — 첫 교전과 결정타에만. [11프레임 시선 타이밍 실측(@shidenstudios 2027-01-02, 30fps)] 머리는 고정한 채 눈동자만 위험 방향으로 돌린 뒤(f192) → 전완 가드가 피격 2프레임 전(f201)에 올라가고 → 타격 도달(f203): 시선~피격 간격 약 11프레임(0.37초). 무음 재생 후 가드 직전에 정지시켜 '다음 공격이 어디서 올 것 같은가'를 묻는 A/B 검증 권장.",
           "mergedFrom": [
             "anim:sakuga:4",
             "anim:acting:6"
@@ -1098,11 +1098,11 @@
           "t": "종료 상태 선언 & 와이드 크기 앵커 & STYLE 오염 차단",
           "d": "샷 끝에 누가 균형을 잃었는지(end state)를 적는다. \"Normal human size\"는 거인화를 못 막으므로 doorway taller than his kneeling figure + whole body visible, both feet on the ground처럼 비교 대상으로 크기를 고정한다. 전역 STYLE 블록엔 부적·번개 같은 소품·이펙트 명칭을 넣지 말고 렌더링 질감만 적어, 나오면 안 되는 컷에 새는 것을 막는다. 실측 주의(dev.to/mihai_leanzero): 'confident ink lines' + 'hard shadows'를 스타일 블록에 넣으면 미국 코믹스 화풍으로 쏠린다. 중간에 벗는 모자·망토 같은 가변 소품은 공유 스타일 블록에서 빼고, 씬에서 'no cap' 같은 부정어 대신 'bare-headed, loose hair' 같은 긍정 상태로 덮어쓴다.",
           "p": "whole body visible, both feet on the ground; doorway taller than his kneeling figure",
-          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI · HS L · @aobweerapat",
+          "s": "@crowey · dev.to/mihai_leanzero · DeepWhiteAI · HS L · @aobweerapat · @shimashima_the_cloud",
           "scope": "kling45",
           "verified": "practitioner",
           "when": "크기가 다른 둘의 대결, 샷 종료 포즈를 못 박을 때, 글로벌 STYLE 블록을 쓸 때.",
-          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [거인·보스 파지 크기 잠금] \"correct proportions\" 텍스트만으로는 손이 자동차만 해진다 — 두 캐릭터 전신과 파지 위치가 맞는 스틸 1장을 레퍼런스로 붙이고 이미지의 역할(키 비율·손 크기·잡는 부위)을 명시한다(@aobweerapat 2027-01-02). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31). [이종 재질 변형 브릿지] 서로 다른 재질(예: 도자기→자수)을 Start+End로 직결하면 탁한 금속성 3D 덩어리로 뭉개짐 → 대상 없는 중립 브릿지 이미지(예: 바늘·실)를 가운데 두고 5초×2클립으로 분할(HS L/dev.to 2026-12-31).",
+          "caveat": "STYLE에 특정 소품 이름을 넣었다면 그 소품이 전 컷에 등장하는지 480p 드래프트에서 확인. 끝 프레임(last frame)을 함께 넣을 때는 생성 전 직전 샷 설명과 나란히 두고 '남은 시간 안에 물리적으로 도달 가능한 거리인가?'를 확인한다 — 멀리 있는 지시 + 가까운 끝 프레임 충돌 시 텔레포트 컷 발생(@craftsmanbuffalo2223 42.6s 실측). [사라진 요소 유지 선언 & 신체 부위 크기 앵커(@shimashima_the_cloud 2027-01-02)] 1컷에서 뜯어낸 지붕·부순 벽처럼 사라진 요소는 이후 컷에도 '계속 없는 상태'로 명시하지 않으면 8컷쯤에서 슬그머니 복구된다. 'giant' 같은 형용사 대신 \"stands as tall as his thumb is long / smaller than his fingernail\"처럼 신체 부위 기준으로 크기를 잠근다. [거인·보스 파지 크기 잠금] \"correct proportions\" 텍스트만으로는 손이 자동차만 해진다 — 두 캐릭터 전신과 파지 위치가 맞는 스틸 1장을 레퍼런스로 붙이고 이미지의 역할(키 비율·손 크기·잡는 부위)을 명시한다(@aobweerapat 2027-01-02). [패널 수 압박 테스트] 합본 시트 14칸(12인)까지 사용 가능, 20칸↑ 화풍 수렴 시작, 26칸(24인)에서 22인만 인식·캐릭터 뒤섞임(串角) 발생. 실전은 10장/칸 이하, 1:1 대결은 3장이 안정적(DeepWhiteAI 2026-12-31). [이종 재질 변형 브릿지] 서로 다른 재질(예: 도자기→자수)을 Start+End로 직결하면 탁한 금속성 3D 덩어리로 뭉개짐 → 대상 없는 중립 브릿지 이미지(예: 바늘·실)를 가운데 두고 5초×2클립으로 분할(HS L/dev.to 2026-12-31).",
           "mergedFrom": [
             "anim:isolate:6"
           ]
